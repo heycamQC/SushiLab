@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class TestOrderValidator : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class TestOrderValidator : MonoBehaviour
     [Header("Bandeja de espera")]
     [SerializeField] private WaitingTray waitingTray;
 
-    [Header("Pedido de prueba")]
+    [Header("Pedido")]
     [SerializeField]
     private List<TestOrderLine> requestedPortions =
         new List<TestOrderLine>();
@@ -29,7 +30,9 @@ public class TestOrderValidator : MonoBehaviour
     [SerializeField] private TMP_Text resultText;
     [SerializeField] private Button deliverButton;
 
-    // Impide entregar el mismo pedido dos veces.
+    [Header("Regreso al restaurante")]
+    public string restaurantSceneName = "SC_Customers_Test";
+
     private bool orderDelivered = false;
 
     private void OnEnable()
@@ -46,10 +49,52 @@ public class TestOrderValidator : MonoBehaviour
 
     private void Start()
     {
+        LoadCustomerOrder();
         RefreshOrderProgress();
     }
 
-    // Actualizar el ticket al emplatar.
+    // Leer el pedido guardado en el restaurante
+    private void LoadCustomerOrder()
+    {
+        if (!CustomerOrderSession.hasOrder)
+        {
+            Debug.Log("Modo de prueba: pedido manual de Heidy.");
+            return;
+        }
+
+        requestedPortions.Clear();
+
+        RecipeData[] recipes = CustomerOrderSession.recipes;
+        int[] quantities = CustomerOrderSession.quantities;
+
+        if (recipes == null || quantities == null)
+        {
+            Debug.LogWarning("El pedido no tiene datos.");
+            return;
+        }
+
+        int count = Mathf.Min(
+            recipes.Length,
+            quantities.Length
+        );
+
+        for (int i = 0; i < count; i++)
+        {
+            if (recipes[i] == null || quantities[i] <= 0)
+                continue;
+
+            TestOrderLine newLine = new TestOrderLine();
+
+            newLine.recipe = recipes[i];
+            newLine.quantity = quantities[i];
+
+            requestedPortions.Add(newLine);
+        }
+
+        Debug.Log("Pedido del cliente cargado en la cocina.");
+    }
+
+    // Actualizar el estado de la preparacion
     private void RefreshOrderProgress()
     {
         if (deliverButton != null)
@@ -59,14 +104,13 @@ public class TestOrderValidator : MonoBehaviour
         {
             string message = orderDelivered
                 ? "PEDIDO ENTREGADO\n\n"
-                : "PEDIDO DE PRUEBA\n\n";
+                : "PEDIDO DEL CLIENTE\n\n";
 
             foreach (TestOrderLine line in requestedPortions)
             {
                 if (line == null || line.recipe == null)
                     continue;
 
-                // Despues de entregar, conservar el resumen.
                 int prepared = orderDelivered
                     ? line.quantity
                     : (waitingTray != null
@@ -91,7 +135,6 @@ public class TestOrderValidator : MonoBehaviour
             return;
         }
 
-        // Indicar si el pedido ya esta listo.
         string validationMessage;
 
         if (CheckOrder(out validationMessage))
@@ -100,12 +143,19 @@ public class TestOrderValidator : MonoBehaviour
             SetResult("Pedido en preparacion.");
     }
 
-    // Boton antiguo: solo comprueba el pedido.
+    // Boton para revisar el pedido
     public void ValidateOrder()
     {
         if (orderDelivered)
         {
             SetResult("Este pedido ya fue entregado.");
+            return;
+        }
+
+        if (CustomerOrderSession.hasOrder &&
+            CustomerOrderSession.GetRemainingPatience() <= 0f)
+        {
+            SetResult("El cliente ya se fue.");
             return;
         }
 
@@ -115,38 +165,52 @@ public class TestOrderValidator : MonoBehaviour
         SetResult(message);
     }
 
-    // NUEVO: boton Entregar pedido.
+    // Boton ENTREGAR PEDIDO
     public void TryDeliverOrder()
     {
-        // Bloquear cualquier segunda entrega.
         if (orderDelivered)
         {
             SetResult("Este pedido ya fue entregado.");
             return;
         }
 
+        // Comprobar que el cliente siga esperando
+        if (CustomerOrderSession.hasOrder &&
+            CustomerOrderSession.GetRemainingPatience() <= 0f)
+        {
+            SetResult("El cliente ya se fue.");
+            return;
+        }
+
         string message;
 
-        // Validar antes de entregar.
+        // Validar recetas y cantidades
         if (!CheckOrder(out message))
         {
             SetResult(message);
             return;
         }
 
-        // Confirmar el resultado una sola vez.
+        // Confirmar la entrega
         orderDelivered = true;
 
-        // Retirar las porciones del pedido entregado.
+        // Retirar las porciones entregadas
         waitingTray.CompleteDelivery();
 
-        // Actualizar el ticket y bloquear el boton.
         RefreshOrderProgress();
 
-        Debug.Log("Pedido entregado correctamente (simulacion).");
+        Debug.Log("Pedido entregado correctamente.");
+
+        // Avisar al restaurante y regresar
+        if (CustomerOrderSession.hasOrder)
+        {
+            CustomerOrderSession.orderDelivered = true;
+
+            SceneManager.LoadScene(restaurantSceneName);
+        }
     }
 
-    // Valida recetas, cantidades y errores.
+    // Validar el pedido preparado
     private bool CheckOrder(out string message)
     {
         if (waitingTray == null)
@@ -167,7 +231,7 @@ public class TestOrderValidator : MonoBehaviour
 
         int totalRequired = 0;
 
-        // Agrupar las cantidades del pedido.
+        // Agrupar recetas y cantidades
         foreach (TestOrderLine line in requestedPortions)
         {
             if (line == null ||
@@ -185,7 +249,7 @@ public class TestOrderValidator : MonoBehaviour
             totalRequired += line.quantity;
         }
 
-        // Comprobar la cantidad de cada receta.
+        // Comprobar cantidades de cada receta
         foreach (KeyValuePair<RecipeData, int> item in required)
         {
             int prepared =
@@ -210,14 +274,14 @@ public class TestOrderValidator : MonoBehaviour
             }
         }
 
-        // Detectar recetas adicionales.
+        // Detectar sushis adicionales
         if (waitingTray.PortionCount != totalRequired)
         {
             message = "Hay sushis adicionales en la bandeja.";
             return false;
         }
 
-        // Detectar preparaciones incorrectas.
+        // Detectar preparaciones con errores
         if (waitingTray.HasPortionsWithErrors())
         {
             message = "Hay preparaciones con errores.";
