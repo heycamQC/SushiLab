@@ -40,7 +40,14 @@ public class TowerUIController : MonoBehaviour
 
     public void ShowGameOver(int score)
     {
-        finalScoreText.text = score.ToString();
+        ShowGameOver(score, 0);
+    }
+
+    public void ShowGameOver(int score, int reward)
+    {
+        finalScoreText.text = reward > 0
+            ? "Puntos: " + score + "\n+" + reward + " SushiDolares"
+            : "Puntos: " + score;
         gameOverPanel.SetActive(true);
     }
 

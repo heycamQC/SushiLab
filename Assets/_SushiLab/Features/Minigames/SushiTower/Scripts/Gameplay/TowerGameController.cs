@@ -1,5 +1,6 @@
-using UnityEngine;
+using System;
 using TMPro;
+using UnityEngine;
 
 public class TowerGameController : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class TowerGameController : MonoBehaviour
     public TowerUIController towerUI;
 
     public float highestSupportY;
+
+    public int RunReward { get; private set; }
 
     void Start()
     {
@@ -45,8 +48,42 @@ public class TowerGameController : MonoBehaviour
         gameOver = true;
         towerSpawner.StopSpawning();
 
-        towerUI.ShowGameOver(score);
+        RunReward = AwardRunReward();
+        towerUI.ShowGameOver(score, RunReward);
 
         Debug.Log("GAME OVER! Puntuacion final: " + score);
+    }
+
+    private int AwardRunReward()
+    {
+        DailyRewardManager dailyRewards = DailyRewardManager.Instance;
+        if (dailyRewards == null || !dailyRewards.CanPlayForReward())
+        {
+            Debug.Log("Sushi Tower: no hay recompensas diarias disponibles.");
+            return 0;
+        }
+
+        dailyRewards.RegisterMatchPlayed();
+
+        if (score <= 0)
+        {
+            return 0;
+        }
+
+        if (EconomyManager.Instance == null)
+        {
+            Debug.LogError("Sushi Tower: no se encontro EconomyManager; no se otorgo la recompensa.");
+            return 0;
+        }
+
+        string transactionId = "sushi_tower_" + Guid.NewGuid();
+        if (!EconomyManager.Instance.AddSushiDollars(score, transactionId))
+        {
+            Debug.LogError("Sushi Tower: no se pudo registrar la recompensa.");
+            return 0;
+        }
+
+        Debug.Log("Sushi Tower: +" + score + " SushiDolares.");
+        return score;
     }
 }

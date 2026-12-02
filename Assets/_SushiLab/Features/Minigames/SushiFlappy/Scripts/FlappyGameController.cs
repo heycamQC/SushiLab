@@ -60,6 +60,12 @@ public class FlappyGameController : MonoBehaviour
         private set;
     }
 
+    public int RunReward
+    {
+        get;
+        private set;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -84,6 +90,7 @@ public class FlappyGameController : MonoBehaviour
         Time.timeScale = 1f;
 
         Score = 0;
+        RunReward = 0;
         State = FlappyGameState.Ready;
 
         if (player != null)
@@ -207,10 +214,45 @@ public class FlappyGameController : MonoBehaviour
             audioManager.PlayHit();
         }
 
+        RunReward = AwardRunReward();
+
         Debug.Log(
             "Flappy Sushi - Game Over. Puntos: " +
             Score
         );
+    }
+
+    private int AwardRunReward()
+    {
+        DailyRewardManager dailyRewards = DailyRewardManager.Instance;
+        if (dailyRewards == null || !dailyRewards.CanPlayForReward())
+        {
+            Debug.Log("Flappy Sushi: no hay recompensas diarias disponibles.");
+            return 0;
+        }
+
+        if (Score <= 0)
+        {
+            dailyRewards.RegisterMatchPlayed();
+            return 0;
+        }
+
+        if (EconomyManager.Instance == null)
+        {
+            Debug.LogError("Flappy Sushi: no se encontro EconomyManager; no se otorgo la recompensa.");
+            return 0;
+        }
+
+        string transactionId = "flappy_sushi_" + System.Guid.NewGuid();
+        if (!EconomyManager.Instance.AddSushiDollars(Score, transactionId))
+        {
+            Debug.LogError("Flappy Sushi: no se pudo registrar la recompensa.");
+            return 0;
+        }
+
+        dailyRewards.RegisterMatchPlayed();
+        Debug.Log("Flappy Sushi: +" + Score + " SushiDolares.");
+        return Score;
     }
 
     // =========================================

@@ -202,7 +202,10 @@ public class FlappyUIController : MonoBehaviour
             if (txtResultado != null)
             {
                 txtResultado.text =
-                    "Puntos: " + game.Score;
+                    game.RunReward > 0
+                        ? "Puntos: " + game.Score +
+                          "\n+" + game.RunReward + " SushiDolares"
+                        : "Puntos: " + game.Score;
             }
 
             if (txtRecord != null)
