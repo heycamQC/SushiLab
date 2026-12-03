@@ -201,6 +201,21 @@ public class WaitingTray : MonoBehaviour
         return false;
     }
 
+    // Cuenta cuantas porciones tienen errores reales.
+    public int CountDefectivePortions()
+    {
+        int count = 0;
+
+        foreach (PlatedPortion portion in portions)
+        {
+            if (portion.hasError)
+                count++;
+        }
+
+        return count;
+    }
+
+
     // Detecta errores en una receta especifica.
     private bool HasErrorsForRecipe(RecipeData recipe)
     {

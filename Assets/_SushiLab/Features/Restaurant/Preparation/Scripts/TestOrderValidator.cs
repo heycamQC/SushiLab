@@ -17,6 +17,23 @@ public class TestOrderValidator : MonoBehaviour
         public int quantity = 1;
     }
 
+
+    // Datos detallados de una validacion.
+    [Serializable]
+    public class OrderEvaluationResult
+    {
+        public int requestedPortions;
+        public int preparedPortions;
+        public int matchingPortions;
+        public int missingPortions;
+        public int extraPortions;
+        public int defectivePortions;
+
+        public bool isPerfect;
+        public string message;
+    }
+
+
     [Header("Bandeja de espera")]
     [SerializeField] private WaitingTray waitingTray;
 
@@ -159,10 +176,22 @@ public class TestOrderValidator : MonoBehaviour
             return;
         }
 
-        string message;
-        CheckOrder(out message);
 
-        SetResult(message);
+        OrderEvaluationResult result = EvaluateOrder();
+
+        SetResult(result.message);
+
+        Debug.Log(
+            "RESULTADO PEDIDO"
+            + " | Solicitadas: " + result.requestedPortions
+            + " | Preparadas: " + result.preparedPortions
+            + " | Coincidentes: " + result.matchingPortions
+            + " | Faltantes: " + result.missingPortions
+            + " | Sobrantes: " + result.extraPortions
+            + " | Defectuosas: " + result.defectivePortions
+            + " | Perfecto: " + result.isPerfect
+        );
+
     }
 
     // Boton ENTREGAR PEDIDO
@@ -182,14 +211,23 @@ public class TestOrderValidator : MonoBehaviour
             return;
         }
 
-        string message;
 
-        // Validar recetas y cantidades
-        if (!CheckOrder(out message))
+        OrderEvaluationResult result = EvaluateOrder();
+
+        if (!result.isPerfect)
         {
-            SetResult(message);
+            SetResult(result.message);
             return;
         }
+
+        // Guardar el resultado antes de vaciar la bandeja.
+        Debug.Log(
+            "ENTREGA CONFIRMADA"
+            + " | Solicitadas: " + result.requestedPortions
+            + " | Preparadas: " + result.preparedPortions
+            + " | Perfecto: " + result.isPerfect
+        );
+
 
         // Confirmar la entrega
         orderDelivered = true;
@@ -210,7 +248,8 @@ public class TestOrderValidator : MonoBehaviour
         }
     }
 
-    // Validar el pedido preparado
+
+    // Revisar el pedido completo y mostrar todos los problemas.
     private bool CheckOrder(out string message)
     {
         if (waitingTray == null)
@@ -229,9 +268,9 @@ public class TestOrderValidator : MonoBehaviour
         Dictionary<RecipeData, int> required =
             new Dictionary<RecipeData, int>();
 
-        int totalRequired = 0;
+        List<string> problems = new List<string>();
 
-        // Agrupar recetas y cantidades
+        // Agrupar las recetas solicitadas.
         foreach (TestOrderLine line in requestedPortions)
         {
             if (line == null ||
@@ -246,51 +285,140 @@ public class TestOrderValidator : MonoBehaviour
                 required.Add(line.recipe, 0);
 
             required[line.recipe] += line.quantity;
-            totalRequired += line.quantity;
         }
 
-        // Comprobar cantidades de cada receta
+        int preparedRequested = 0;
+
+        // Comparar las cantidades de cada receta.
         foreach (KeyValuePair<RecipeData, int> item in required)
         {
             int prepared =
                 waitingTray.CountPortionsOf(item.Key);
 
+            preparedRequested += prepared;
+
             if (prepared < item.Value)
             {
-                message = item.Key.displayName
-                    + ": faltan " + (item.Value - prepared)
-                    + " porciones.";
+                int missing = item.Value - prepared;
 
-                return false;
+                problems.Add(
+                    item.Key.displayName
+                    + ": faltan " + missing + " porciones."
+                );
             }
-
-            if (prepared > item.Value)
+            else if (prepared > item.Value)
             {
-                message = item.Key.displayName
-                    + ": sobran " + (prepared - item.Value)
-                    + " porciones.";
+                int excess = prepared - item.Value;
 
-                return false;
+                problems.Add(
+                    item.Key.displayName
+                    + ": sobran " + excess + " porciones."
+                );
             }
         }
 
-        // Detectar sushis adicionales
-        if (waitingTray.PortionCount != totalRequired)
+        // Detectar porciones de recetas no solicitadas.
+        int unexpectedPortions =
+            waitingTray.PortionCount - preparedRequested;
+
+        if (unexpectedPortions > 0)
         {
-            message = "Hay sushis adicionales en la bandeja.";
-            return false;
+            problems.Add(
+                "Hay " + unexpectedPortions
+                + " porciones de recetas no solicitadas."
+            );
         }
 
-        // Detectar preparaciones con errores
+        // Detectar preparaciones defectuosas.
         if (waitingTray.HasPortionsWithErrors())
         {
-            message = "Hay preparaciones con errores.";
+            problems.Add(
+                "Hay preparaciones con errores."
+            );
+        }
+
+        // Mostrar todos los problemas encontrados.
+        if (problems.Count > 0)
+        {
+            message = string.Join("\n", problems);
             return false;
         }
 
         message = "¡Pedido correcto!";
         return true;
     }
+
+    // Calcula el resultado detallado sin modificar la bandeja.
+    public OrderEvaluationResult EvaluateOrder()
+    {
+        OrderEvaluationResult result =
+            new OrderEvaluationResult();
+
+        // Aprovechamos la validacion que ya funciona.
+        string validationMessage;
+        result.isPerfect = CheckOrder(out validationMessage);
+        result.message = validationMessage;
+
+        if (waitingTray == null || requestedPortions == null)
+            return result;
+
+        result.preparedPortions = waitingTray.PortionCount;
+        result.defectivePortions =
+            waitingTray.CountDefectivePortions();
+
+        Dictionary<RecipeData, int> required =
+            new Dictionary<RecipeData, int>();
+
+        // Agrupar las recetas del pedido.
+        foreach (TestOrderLine line in requestedPortions)
+        {
+            if (line == null ||
+                line.recipe == null ||
+                line.quantity < 1)
+            {
+                return result;
+            }
+
+            if (!required.ContainsKey(line.recipe))
+                required.Add(line.recipe, 0);
+
+            required[line.recipe] += line.quantity;
+            result.requestedPortions += line.quantity;
+        }
+
+        int preparedRequestedRecipes = 0;
+
+        // Comparar cada receta solicitada.
+        foreach (KeyValuePair<RecipeData, int> item in required)
+        {
+            int prepared =
+                waitingTray.CountPortionsOf(item.Key);
+
+            preparedRequestedRecipes += prepared;
+
+            // Porciones que coinciden con el pedido.
+            result.matchingPortions +=
+                Mathf.Min(prepared, item.Value);
+
+            // Porciones que todavia faltan.
+            result.missingPortions +=
+                Mathf.Max(0, item.Value - prepared);
+
+            // Porciones sobrantes de esta misma receta.
+            result.extraPortions +=
+                Mathf.Max(0, prepared - item.Value);
+        }
+
+        // Porciones de recetas que nadie solicito.
+        int unexpectedPortions =
+            waitingTray.PortionCount - preparedRequestedRecipes;
+
+        result.extraPortions +=
+            Mathf.Max(0, unexpectedPortions);
+
+        return result;
+    }
+
 
     private void SetResult(string message)
     {
