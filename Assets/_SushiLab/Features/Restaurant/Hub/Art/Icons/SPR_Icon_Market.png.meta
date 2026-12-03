@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: faa331efa4c53504293ed48279643261
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3246451438529414114
+    second: SPR_Icon_Market_0
+  - first:
+      213: 3466640918030648789
+    second: SPR_Icon_Market_1
+  - first:
+      213: -3524084449088996342
+    second: SPR_Icon_Market_2
+  - first:
+      213: 5193841161928580864
+    second: SPR_Icon_Market_3
+  - first:
+      213: -4841573042067917688
+    second: SPR_Icon_Market_4
+  - first:
+      213: 6008106952528391230
+    second: SPR_Icon_Market_5
+  - first:
+      213: -8889562774984349188
+    second: SPR_Icon_Market_6
+  - first:
+      213: -751543431650927115
+    second: SPR_Icon_Market_7
+  - first:
+      213: -3879732281700763613
+    second: SPR_Icon_Market_8
+  - first:
+      213: 8478155829864014210
+    second: SPR_Icon_Market_9
+  - first:
+      213: 8025348430851913996
+    second: SPR_Icon_Market_10
+  - first:
+      213: -6054009863543700456
+    second: SPR_Icon_Market_11
+  - first:
+      213: -3020048696207791706
+    second: SPR_Icon_Market_12
+  - first:
+      213: 6853359232614985160
+    second: SPR_Icon_Market_13
+  - first:
+      213: 9096265536281095256
+    second: SPR_Icon_Market_14
+  - first:
+      213: 1693369735292514172
+    second: SPR_Icon_Market_15
+  - first:
+      213: 2585029158679343566
+    second: SPR_Icon_Market_16
+  - first:
+      213: 477074101425508147
+    second: SPR_Icon_Market_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Icon_Market_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 21
+        width: 1239
+        height: 1201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e30a160266bd0d20800000000000000
+      internalID: 3246451438529414114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1185
+        width: 21
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d50d034c8bfb1030800000000000000
+      internalID: 3466640918030648789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 1186
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c729d6ddfe71fc0800000000000000
+      internalID: -3524084449088996342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_3
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1197
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f1e84c40b341840800000000000000
+      internalID: 5193841161928580864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_4
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1192
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8843f6158f64fccb0800000000000000
+      internalID: -4841573042067917688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_5
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1183
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c6206e075116350800000000000000
+      internalID: 6008106952528391230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_6
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1191
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9a58c41cde1a480800000000000000
+      internalID: -8889562774984349188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_7
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1187
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd1b231b3bf195f0800000000000000
+      internalID: -751543431650927115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_8
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1162
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3283c95ab0c682ac0800000000000000
+      internalID: -3879732281700763613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_9
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1144
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281a37ddec578a570800000000000000
+      internalID: 8478155829864014210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_10
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1064
+        width: 36
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09baa3b0e3cf5f60800000000000000
+      internalID: 8025348430851913996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_11
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 1044
+        width: 37
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81444c8ca16dbfba0800000000000000
+      internalID: -6054009863543700456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_12
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 71
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9272236b1a616d0800000000000000
+      internalID: -3020048696207791706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_13
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 31
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cde82259e50c1f50800000000000000
+      internalID: 6853359232614985160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_14
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 33
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ca9a8af4d6c3e70800000000000000
+      internalID: 9096265536281095256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_15
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 33
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fe1896dce008710800000000000000
+      internalID: 1693369735292514172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_16
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 30
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1fb11e25edfd320800000000000000
+      internalID: 2585029158679343566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Market_17
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 31
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f810b1e58ee9600800000000000000
+      internalID: 477074101425508147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_Icon_Market_0: 3246451438529414114
+      SPR_Icon_Market_1: 3466640918030648789
+      SPR_Icon_Market_10: 8025348430851913996
+      SPR_Icon_Market_11: -6054009863543700456
+      SPR_Icon_Market_12: -3020048696207791706
+      SPR_Icon_Market_13: 6853359232614985160
+      SPR_Icon_Market_14: 9096265536281095256
+      SPR_Icon_Market_15: 1693369735292514172
+      SPR_Icon_Market_16: 2585029158679343566
+      SPR_Icon_Market_17: 477074101425508147
+      SPR_Icon_Market_2: -3524084449088996342
+      SPR_Icon_Market_3: 5193841161928580864
+      SPR_Icon_Market_4: -4841573042067917688
+      SPR_Icon_Market_5: 6008106952528391230
+      SPR_Icon_Market_6: -8889562774984349188
+      SPR_Icon_Market_7: -751543431650927115
+      SPR_Icon_Market_8: -3879732281700763613
+      SPR_Icon_Market_9: 8478155829864014210
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

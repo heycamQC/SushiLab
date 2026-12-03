@@ -61,20 +61,37 @@ public class DaySummaryUI : MonoBehaviour
         textoGananciaBruta.text = $"Ingresos: ${bruto}";
         textoGastos.text = $"Gastos: -${gastos}";
         textoGananciaReal.text = $"Ganancia Real: ${real}";
-        
-        // Configurar botón para avanzar al siguiente día
+
         botonSiguienteDia.onClick.RemoveAllListeners();
-        botonSiguienteDia.onClick.AddListener(() =>
-        {
-            EconomyManager.Instance.ResetDailyStats();
-            DayFlowManager.Instance.AdvanceToNextDay();
-            panelResumen.SetActive(false);
-            SceneManager.LoadScene("SC_Customers_Test");
-        });
+        botonSiguienteDia.onClick.AddListener(VolverAlRestaurante);
     }
+
 
     public void VolverAlMenuPrincipal()
     {
-        SceneManager.LoadScene("SC_MainMenu");
+        FinalizarJornada("SC_MainMenu");
     }
+
+    public void VolverAlRestaurante()
+    {
+        FinalizarJornada("SC_Restaurant");
+    }
+
+    private void FinalizarJornada(string escenaDestino)
+    {
+        if (DayFlowManager.Instance == null ||
+            EconomyManager.Instance == null)
+            return;
+
+        if (!DayFlowManager.Instance.IsDayCompleted)
+            return;
+
+        EconomyManager.Instance.ResetDailyStats();
+        DayFlowManager.Instance.AdvanceToNextDay();
+
+        panelResumen.SetActive(false);
+
+        SceneManager.LoadScene(escenaDestino);
+    }
+
 }

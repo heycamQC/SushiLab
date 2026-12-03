@@ -55,13 +55,12 @@ public class MainMenuController : MonoBehaviour
         if (panelRecetario != null) panelRecetario.SetActive(false);
     }
 
-    
+
 
     public void IrAlRestaurante()
     {
-        SceneManager.LoadScene("SC_Customers_Test");
+        SceneManager.LoadScene("SC_Restaurant");
     }
-
     public void IrAlArcade()
     {
         SceneManager.LoadScene("SC_Arcade");

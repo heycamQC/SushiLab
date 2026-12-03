@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 4c47f45bd69d8314cbb9feb8f0eb8309
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1052946601803350706
+    second: SPR_Icon_Arcade_0
+  - first:
+      213: 5650363590787865397
+    second: SPR_Icon_Arcade_1
+  - first:
+      213: -4531602636521389854
+    second: SPR_Icon_Arcade_2
+  - first:
+      213: -6343519618564631022
+    second: SPR_Icon_Arcade_3
+  - first:
+      213: 1768436569398023155
+    second: SPR_Icon_Arcade_4
+  - first:
+      213: 7061191927360271656
+    second: SPR_Icon_Arcade_5
+  - first:
+      213: 2139011648020174874
+    second: SPR_Icon_Arcade_6
+  - first:
+      213: 1356784830987051970
+    second: SPR_Icon_Arcade_7
+  - first:
+      213: -780246715681063462
+    second: SPR_Icon_Arcade_8
+  - first:
+      213: -3099191708359396683
+    second: SPR_Icon_Arcade_9
+  - first:
+      213: -1881824787786197037
+    second: SPR_Icon_Arcade_10
+  - first:
+      213: 3928738614752021186
+    second: SPR_Icon_Arcade_11
+  - first:
+      213: -2204938516070720930
+    second: SPR_Icon_Arcade_12
+  - first:
+      213: 4473027374962260912
+    second: SPR_Icon_Arcade_13
+  - first:
+      213: 8227663431859101340
+    second: SPR_Icon_Arcade_14
+  - first:
+      213: -5830974180826584788
+    second: SPR_Icon_Arcade_15
+  - first:
+      213: -8439107886875716663
+    second: SPR_Icon_Arcade_16
+  - first:
+      213: -6698396710100717351
+    second: SPR_Icon_Arcade_17
+  - first:
+      213: 4836108113418556979
+    second: SPR_Icon_Arcade_18
+  - first:
+      213: -9170721830645113125
+    second: SPR_Icon_Arcade_19
+  - first:
+      213: 7899612583166953553
+    second: SPR_Icon_Arcade_20
+  - first:
+      213: 2378929608701789690
+    second: SPR_Icon_Arcade_21
+  - first:
+      213: 290744585714469682
+    second: SPR_Icon_Arcade_22
+  - first:
+      213: 966451604369647779
+    second: SPR_Icon_Arcade_23
+  - first:
+      213: -4405600941275333849
+    second: SPR_Icon_Arcade_24
+  - first:
+      213: 2493152140418961986
+    second: SPR_Icon_Arcade_25
+  - first:
+      213: -1931750950753605909
+    second: SPR_Icon_Arcade_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1247
+        height: 1253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d7e08f4ae2361f0800000000000000
+      internalID: -1052946601803350706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_1
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1213
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b16b8bfbf1a6e40800000000000000
+      internalID: 5650363590787865397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_2
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1195
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e04bea59638c11c0800000000000000
+      internalID: -4531602636521389854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1171
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216dbbd248a47f7a0800000000000000
+      internalID: -6343519618564631022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_4
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1189
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f397c6b0bfba8810800000000000000
+      internalID: 1768436569398023155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_5
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1176
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8253a2965a46ef160800000000000000
+      internalID: 7061191927360271656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_6
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1162
+        width: 39
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a185aaac2cb4fad10800000000000000
+      internalID: 2139011648020174874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_7
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1191
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c32f9f7d9444d210800000000000000
+      internalID: 1356784830987051970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_8
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1175
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add3aaafeb10c25f0800000000000000
+      internalID: -780246715681063462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_9
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1195
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2f66cbf857df4d0800000000000000
+      internalID: -3099191708359396683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_10
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1187
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d79a7a635a62e5e0800000000000000
+      internalID: -1881824787786197037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_11
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1189
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca87ab64fea58630800000000000000
+      internalID: 3928738614752021186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_12
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1179
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a17061a1c7661e0800000000000000
+      internalID: -2204938516070720930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_13
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1163
+        width: 20
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb393bc2b2631e30800000000000000
+      internalID: 4473027374962260912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_14
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1162
+        width: 18
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ede6b9c488e2270800000000000000
+      internalID: 8227663431859101340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_15
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1156
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c296b5950e7341fa0800000000000000
+      internalID: -5830974180826584788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_16
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 1162
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c35395d61442ea80800000000000000
+      internalID: -8439107886875716663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_17
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1160
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d03dc98ea38a03a0800000000000000
+      internalID: -6698396710100717351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_18
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1162
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33692b3d4be4d1340800000000000000
+      internalID: 4836108113418556979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_19
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 1167
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde5a76651d0bb080800000000000000
+      internalID: -9170721830645113125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_20
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1584fda5acf01ad60800000000000000
+      internalID: 7899612583166953553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_21
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 1158
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5445000e7a30120800000000000000
+      internalID: 2378929608701789690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_22
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b01e709aee80400800000000000000
+      internalID: 290744585714469682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_23
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1148
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a82f0b1d96896d00800000000000000
+      internalID: 966451604369647779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_24
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 55
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b382929492cd2c0800000000000000
+      internalID: -4405600941275333849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_25
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 53
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2425da499a4799220800000000000000
+      internalID: 2493152140418961986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Arcade_26
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 2
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6eec1ceba0135e0800000000000000
+      internalID: -1931750950753605909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_Icon_Arcade_0: -1052946601803350706
+      SPR_Icon_Arcade_1: 5650363590787865397
+      SPR_Icon_Arcade_10: -1881824787786197037
+      SPR_Icon_Arcade_11: 3928738614752021186
+      SPR_Icon_Arcade_12: -2204938516070720930
+      SPR_Icon_Arcade_13: 4473027374962260912
+      SPR_Icon_Arcade_14: 8227663431859101340
+      SPR_Icon_Arcade_15: -5830974180826584788
+      SPR_Icon_Arcade_16: -8439107886875716663
+      SPR_Icon_Arcade_17: -6698396710100717351
+      SPR_Icon_Arcade_18: 4836108113418556979
+      SPR_Icon_Arcade_19: -9170721830645113125
+      SPR_Icon_Arcade_2: -4531602636521389854
+      SPR_Icon_Arcade_20: 7899612583166953553
+      SPR_Icon_Arcade_21: 2378929608701789690
+      SPR_Icon_Arcade_22: 290744585714469682
+      SPR_Icon_Arcade_23: 966451604369647779
+      SPR_Icon_Arcade_24: -4405600941275333849
+      SPR_Icon_Arcade_25: 2493152140418961986
+      SPR_Icon_Arcade_26: -1931750950753605909
+      SPR_Icon_Arcade_3: -6343519618564631022
+      SPR_Icon_Arcade_4: 1768436569398023155
+      SPR_Icon_Arcade_5: 7061191927360271656
+      SPR_Icon_Arcade_6: 2139011648020174874
+      SPR_Icon_Arcade_7: 1356784830987051970
+      SPR_Icon_Arcade_8: -780246715681063462
+      SPR_Icon_Arcade_9: -3099191708359396683
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
