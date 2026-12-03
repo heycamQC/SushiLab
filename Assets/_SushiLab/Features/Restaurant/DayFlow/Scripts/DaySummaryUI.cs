@@ -1,3 +1,4 @@
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,44 +14,94 @@ public class DaySummaryUI : MonoBehaviour
     [SerializeField] private Button botonSiguienteDia;
     [SerializeField] private Button botonVolverMenuPrincipal;
 
+    [Header("Estadisticas de Clientes")]
+    [SerializeField] private TMP_Text textoAtendidos;
+    [SerializeField] private TMP_Text textoPerdidos;
+
     private void Start()
     {
-        panelResumen.SetActive(false);
-        
+        if (panelResumen != null)
+            panelResumen.SetActive(false);
+
         if (DayFlowManager.Instance != null)
         {
-            DayFlowManager.Instance.OnDayCompleted += MostrarResumen;
+            DayFlowManager.Instance.OnDayCompleted +=
+                MostrarResumen;
 
             if (DayFlowManager.Instance.IsDayCompleted)
                 MostrarResumen();
         }
 
         if (botonVolverMenuPrincipal != null)
-            botonVolverMenuPrincipal.onClick.AddListener(VolverAlMenuPrincipal);
+        {
+            botonVolverMenuPrincipal.onClick.AddListener(
+                VolverAlMenuPrincipal
+            );
+        }
     }
 
     private void OnDestroy()
     {
         if (DayFlowManager.Instance != null)
-            DayFlowManager.Instance.OnDayCompleted -= MostrarResumen;
+        {
+            DayFlowManager.Instance.OnDayCompleted -=
+                MostrarResumen;
+        }
 
         if (botonVolverMenuPrincipal != null)
-            botonVolverMenuPrincipal.onClick.RemoveListener(VolverAlMenuPrincipal);
+        {
+            botonVolverMenuPrincipal.onClick.RemoveListener(
+                VolverAlMenuPrincipal
+            );
+        }
+
+        if (botonSiguienteDia != null)
+        {
+            botonSiguienteDia.onClick.RemoveListener(
+                VolverAlRestaurante
+            );
+        }
     }
 
     private void MostrarResumen()
     {
         if (panelResumen == null)
         {
-            Debug.LogError("DaySummaryUI: falta asignar el panel de resumen.", this);
+            Debug.LogError(
+                "DaySummaryUI: falta el panel de resumen.",
+                this
+            );
             return;
         }
 
         panelResumen.SetActive(true);
 
+        // Estadisticas de los clientes del dia
+        if (textoAtendidos != null)
+        {
+            textoAtendidos.text =
+                "Atendidos: " +
+                (
+                    CustomerOrderSession.customersServed +
+                    (CustomerOrderSession.hasOrder &&
+                    CustomerOrderSession.orderDelivered ? 1 : 0)
+                );
+        }
+
+        if (textoPerdidos != null)
+        {
+            textoPerdidos.text =
+                "Perdidos: " +
+                CustomerOrderSession.customersLost;
+        }
+
+        // Economia original de Valentina
         if (EconomyManager.Instance == null)
         {
-            Debug.LogError("DaySummaryUI: EconomyManager no está disponible.", this);
+            Debug.LogError(
+                "DaySummaryUI: no se encontro EconomyManager.",
+                this
+            );
             return;
         }
 
@@ -58,14 +109,33 @@ public class DaySummaryUI : MonoBehaviour
         int gastos = EconomyManager.Instance.DailyExpenses;
         int real = bruto - gastos;
 
-        textoGananciaBruta.text = $"Ingresos: ${bruto}";
-        textoGastos.text = $"Gastos: -${gastos}";
-        textoGananciaReal.text = $"Ganancia Real: ${real}";
+        if (textoGananciaBruta != null)
+            textoGananciaBruta.text = $"Ingresos: ${bruto}";
 
-        botonSiguienteDia.onClick.RemoveAllListeners();
-        botonSiguienteDia.onClick.AddListener(VolverAlRestaurante);
+        if (textoGastos != null)
+            textoGastos.text = $"Gastos: -${gastos}";
+
+        if (textoGananciaReal != null)
+            textoGananciaReal.text = $"Ganancia Real: ${real}";
+
+        if (botonSiguienteDia != null)
+        {
+            botonSiguienteDia.onClick.RemoveListener(
+                VolverAlRestaurante
+            );
+
+            botonSiguienteDia.onClick.AddListener(
+                VolverAlRestaurante
+            );
+        }
+
+        Debug.Log(
+            "RESUMEN DEL DIA | Atendidos: " +
+            CustomerOrderSession.customersServed +
+            " | Perdidos: " +
+            CustomerOrderSession.customersLost
+        );
     }
-
 
     public void VolverAlMenuPrincipal()
     {
@@ -81,17 +151,25 @@ public class DaySummaryUI : MonoBehaviour
     {
         if (DayFlowManager.Instance == null ||
             EconomyManager.Instance == null)
+        {
             return;
+        }
 
         if (!DayFlowManager.Instance.IsDayCompleted)
             return;
 
+        // Reiniciar los datos diarios de Valentina
         EconomyManager.Instance.ResetDailyStats();
+
+        // Avanzar al siguiente dia
         DayFlowManager.Instance.AdvanceToNextDay();
 
-        panelResumen.SetActive(false);
+        // Reiniciar nuestros contadores diarios
+        CustomerOrderSession.ResetDailyCounters();
+
+        if (panelResumen != null)
+            panelResumen.SetActive(false);
 
         SceneManager.LoadScene(escenaDestino);
     }
-
 }

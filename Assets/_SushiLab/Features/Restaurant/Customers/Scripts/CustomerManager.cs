@@ -22,16 +22,8 @@ public class CustomerManager : MonoBehaviour
 
     public string[] customerNames =
     {
-        "Mochi",
-        "Nori",
-        "Yuki",
-        "Miso",
-        "Tama",
-        "Kiko",
-        "Haru",
-        "Sora",
-        "Momo",
-        "Katsu"
+        "Mochi", "Nori", "Yuki", "Miso", "Tama",
+        "Kiko", "Haru", "Sora", "Momo", "Katsu"
     };
 
     [Header("UI Pedido")]
@@ -43,18 +35,28 @@ public class CustomerManager : MonoBehaviour
     [Min(1)]
     public int currentDay = 1;
 
-    [Header("Dificultad")]
+    [Header("Dificultad automatica")]
     public int maxDistinctRecipes = 1;
-    public int maxTotalPortions = 1;
+    public int minTotalPortions = 1;
+    public int maxTotalPortions = 2;
     public float maxPatience = 90f;
 
     [Header("Evento Gato Distraido")]
     public GameObject distractedPanel;
     public TMP_Text distractedMessage;
+    public TMP_Text distractedInstructions;
+
     public float distractedDuration = 4f;
 
     [Range(0, 100)]
     public int distractedChance = 20;
+
+    [Header("Toques de campanita")]
+    public int minBellTaps = 5;
+    public int maxBellTaps = 10;
+
+    private int requiredBellTaps;
+    private int currentBellTaps;
 
     private float currentPatience;
     private int[] currentOrderCounts;
@@ -72,37 +74,52 @@ public class CustomerManager : MonoBehaviour
     {
         if (EconomyManager.Instance != null)
         {
-            EconomyManager.Instance.OnBalanceChanged += UpdateSushiDollarsText;
-            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+            EconomyManager.Instance.OnBalanceChanged +=
+                UpdateSushiDollarsText;
+
+            UpdateSushiDollarsText(
+                EconomyManager.Instance.Balance
+            );
         }
     }
 
     private void OnDisable()
     {
         if (EconomyManager.Instance != null)
-            EconomyManager.Instance.OnBalanceChanged -= UpdateSushiDollarsText;
+        {
+            EconomyManager.Instance.OnBalanceChanged -=
+                UpdateSushiDollarsText;
+        }
     }
 
     void Start()
     {
+        if (recipes == null || recipes.Length == 0)
+        {
+            Debug.LogError(
+                "CustomerManager: faltan recetas en Inspector."
+            );
+            return;
+        }
+
         if (EconomyManager.Instance != null)
-            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+        {
+            UpdateSushiDollarsText(
+                EconomyManager.Instance.Balance
+            );
+        }
 
         currentOrderCounts = new int[recipes.Length];
 
         SetupOrderIcons();
 
-        if (distractedPanel != null)
-            distractedPanel.SetActive(false);
-
-        if (CustomerOrderSession.orderDelivered)
-        {
-            Debug.Log("¡Pedido entregado correctamente!");
-        }
-
-        CustomerOrderSession.ClearOrder();
+        // Registrar resultado al volver de cocina.
+        CustomerOrderSession.ProcessReturn();
 
         ConfigureDifficulty();
+
+        if (distractedPanel != null)
+            distractedPanel.SetActive(false);
 
         if (DayFlowManager.Instance != null &&
             DayFlowManager.Instance.IsDayCompleted)
@@ -127,44 +144,43 @@ public class CustomerManager : MonoBehaviour
             return;
         }
 
-        if (recipes.Length == 0 || maxPatience <= 0f)
+        if (currentOrderCounts == null)
             return;
 
-        // Mientras el gatito esta distraido
+        // EVENTO GATO DISTRAIDO
         if (isDistracted)
         {
             distractedTimer -= Time.deltaTime;
 
-            if (distractedMessage != null)
-            {
-                distractedMessage.text =
-                    "¡MICHI DISTRAIDO! Toca la campana para continuar. Tiempo: " +
-                    Mathf.CeilToInt(
-                        Mathf.Max(0f, distractedTimer)
-                    ) + "s";
-            }
-
-            // Se acabo el tiempo y no tocaron la campana
             if (distractedTimer <= 0f)
             {
                 FailDistractedEvent();
+                return;
             }
 
+            UpdateDistractedMessage();
+
+            // La paciencia se congela durante el evento.
             return;
         }
 
-        // Paciencia normal o al doble
-        float patienceSpeed = doublePatienceSpeed ? 2f : 1f;
+        // PACIENCIA DEL CLIENTE
+        float speed = doublePatienceSpeed ? 2f : 1f;
 
-        currentPatience -=
-            Time.deltaTime * patienceSpeed;
+        currentPatience -= Time.deltaTime * speed;
 
-        patienceSlider.value =
-            Mathf.Clamp01(currentPatience / maxPatience);
+        if (patienceSlider != null)
+        {
+            patienceSlider.value = Mathf.Clamp01(
+                currentPatience / maxPatience
+            );
+        }
 
         if (currentPatience <= 0f)
         {
-            Debug.Log("El cliente se fue.");
+            Debug.Log("Cliente perdido en mostrador.");
+
+            CustomerOrderSession.RegisterCounterLoss();
             NewCustomer();
         }
     }
@@ -172,26 +188,67 @@ public class CustomerManager : MonoBehaviour
     void ConfigureDifficulty()
     {
         if (DayFlowManager.Instance != null)
+        {
             currentDay = DayFlowManager.Instance.CurrentDay;
+        }
 
-        if (currentDay <= 10)
+        if (currentDay <= 5)
         {
             maxDistinctRecipes = 1;
-            maxTotalPortions = 1;
+            minTotalPortions = 1;
+            maxTotalPortions = 2;
             maxPatience = 90f;
+        }
+        else if (currentDay <= 10)
+        {
+            maxDistinctRecipes = 2;
+            minTotalPortions = 1;
+            maxTotalPortions = 3;
+            maxPatience = 85f;
+        }
+        else if (currentDay <= 15)
+        {
+            maxDistinctRecipes = 2;
+            minTotalPortions = 2;
+            maxTotalPortions = 4;
+            maxPatience = 80f;
+        }
+        else if (currentDay <= 20)
+        {
+            maxDistinctRecipes = 2;
+            minTotalPortions = 2;
+            maxTotalPortions = 4;
+            maxPatience = 75f;
+        }
+        else if (currentDay <= 25)
+        {
+            maxDistinctRecipes = 3;
+            minTotalPortions = 2;
+            maxTotalPortions = 5;
+            maxPatience = 70f;
         }
         else if (currentDay <= 30)
         {
-            maxDistinctRecipes = 2;
-            maxTotalPortions = 4;
-            maxPatience = 75f;
+            maxDistinctRecipes = 3;
+            minTotalPortions = 3;
+            maxTotalPortions = 5;
+            maxPatience = 65f;
         }
         else
         {
             maxDistinctRecipes = 3;
+            minTotalPortions = 3;
             maxTotalPortions = 6;
             maxPatience = 60f;
         }
+
+        Debug.Log(
+            "DIA " + currentDay +
+            " | Recetas max: " + maxDistinctRecipes +
+            " | Porciones: " + minTotalPortions +
+            "-" + maxTotalPortions +
+            " | Paciencia: " + maxPatience + "s"
+        );
     }
 
     void SetupOrderIcons()
@@ -199,6 +256,7 @@ public class CustomerManager : MonoBehaviour
         for (int i = 0; i < orderImages.Length; i++)
         {
             if (i < recipeSprites.Length &&
+                orderImages[i] != null &&
                 recipeSprites[i] != null)
             {
                 orderImages[i].sprite = recipeSprites[i];
@@ -209,40 +267,45 @@ public class CustomerManager : MonoBehaviour
 
     void RandomCustomer()
     {
-        if (customerNames.Length > 0)
+        if (customerNames != null &&
+            customerNames.Length > 0)
         {
-            int nameIndex;
+            int index = Random.Range(
+                0, customerNames.Length
+            );
 
-            do
+            if (customerNames.Length > 1 &&
+                index == lastCustomerName)
             {
-                nameIndex = Random.Range(
-                    0, customerNames.Length
-                );
+                index = (index + 1) % customerNames.Length;
             }
-            while (customerNames.Length > 1 &&
-                   nameIndex == lastCustomerName);
 
-            lastCustomerName = nameIndex;
-            customerNameText.text = customerNames[nameIndex];
+            lastCustomerName = index;
+
+            if (customerNameText != null)
+                customerNameText.text = customerNames[index];
         }
 
-        if (customerSprites.Length > 0)
+        if (customerSprites != null &&
+            customerSprites.Length > 0)
         {
-            int spriteIndex;
+            int index = Random.Range(
+                0, customerSprites.Length
+            );
 
-            do
+            if (customerSprites.Length > 1 &&
+                index == lastCustomerSprite)
             {
-                spriteIndex = Random.Range(
-                    0, customerSprites.Length
-                );
+                index = (index + 1) % customerSprites.Length;
             }
-            while (customerSprites.Length > 1 &&
-                   spriteIndex == lastCustomerSprite);
 
-            lastCustomerSprite = spriteIndex;
+            lastCustomerSprite = index;
 
-            customerImage.sprite = customerSprites[spriteIndex];
-            customerImage.preserveAspect = true;
+            if (customerImage != null)
+            {
+                customerImage.sprite = customerSprites[index];
+                customerImage.preserveAspect = true;
+            }
         }
     }
 
@@ -254,15 +317,17 @@ public class CustomerManager : MonoBehaviour
             return;
         }
 
-        if (recipes.Length == 0 || maxTotalPortions < 1)
+        if (currentOrderCounts == null)
             return;
 
         CustomerOrderSession.ClearOrder();
 
-        // Reiniciar el evento anterior
         isDistracted = false;
         doublePatienceSpeed = false;
         eventUsedThisCustomer = false;
+
+        currentBellTaps = 0;
+        requiredBellTaps = 0;
 
         if (distractedPanel != null)
             distractedPanel.SetActive(false);
@@ -270,96 +335,99 @@ public class CustomerManager : MonoBehaviour
         RandomCustomer();
 
         currentPatience = maxPatience;
-        patienceSlider.value = 1f;
+
+        if (patienceSlider != null)
+            patienceSlider.value = 1f;
 
         for (int i = 0; i < currentOrderCounts.Length; i++)
-        {
             currentOrderCounts[i] = 0;
-        }
 
         GenerateRandomOrder();
         RefreshOrderUI();
         PrintOrderToConsole();
 
-        // Eventos solo desde el dia 30
-        if (currentDay >= 30)
+        // El evento aparece desde el dia 30.
+        if (currentDay >= 30 &&
+            Random.Range(0, 100) < distractedChance)
         {
-            int chance = Random.Range(0, 100);
-
-            if (chance < distractedChance)
-                TriggerDistractedEvent();
+            TriggerDistractedEvent();
         }
     }
 
     void GenerateRandomOrder()
     {
-        int distinctLimit = Mathf.Min(
-            recipes.Length,
-            maxDistinctRecipes,
-            maxTotalPortions
-        );
-
-        distinctLimit = Mathf.Max(1, distinctLimit);
-
-        int distinctCount = Random.Range(
-            1, distinctLimit + 1
-        );
-
-        List<int> availableIndices = new List<int>();
+        List<int> available = new List<int>();
 
         for (int i = 0; i < recipes.Length; i++)
-            availableIndices.Add(i);
-
-        List<int> chosenIndices = new List<int>();
-
-        for (int i = 0; i < distinctCount; i++)
         {
-            int randomIndex = Random.Range(
-                0, availableIndices.Count
-            );
-
-            int recipeIndex = availableIndices[randomIndex];
-
-            chosenIndices.Add(recipeIndex);
-            availableIndices.RemoveAt(randomIndex);
+            if (recipes[i] != null)
+                available.Add(i);
         }
 
-        foreach (int index in chosenIndices)
-            currentOrderCounts[index] = 1;
+        if (available.Count == 0)
+            return;
 
-        int maxPossiblePortions = Mathf.Min(
+        int maxDistinct = Mathf.Min(
+            maxDistinctRecipes,
             maxTotalPortions,
-            distinctCount * 3
+            available.Count
         );
 
-        int totalPortions = Random.Range(
-            distinctCount,
-            maxPossiblePortions + 1
+        int distinct = Random.Range(
+            1, maxDistinct + 1
         );
 
-        int remainingPortions = totalPortions - distinctCount;
+        List<int> chosen = new List<int>();
 
-        while (remainingPortions > 0)
+        for (int i = 0; i < distinct; i++)
         {
-            List<int> recipesWithSpace = new List<int>();
-
-            foreach (int index in chosenIndices)
-            {
-                if (currentOrderCounts[index] < 3)
-                    recipesWithSpace.Add(index);
-            }
-
-            if (recipesWithSpace.Count == 0)
-                break;
-
-            int randomIndex = Random.Range(
-                0, recipesWithSpace.Count
+            int pick = Random.Range(
+                0, available.Count
             );
 
-            int recipeIndex = recipesWithSpace[randomIndex];
+            chosen.Add(available[pick]);
+            available.RemoveAt(pick);
+        }
 
-            currentOrderCounts[recipeIndex]++;
-            remainingPortions--;
+        foreach (int index in chosen)
+            currentOrderCounts[index] = 1;
+
+        int minimum = Mathf.Max(
+            minTotalPortions,
+            distinct
+        );
+
+        int maximum = Mathf.Min(
+            maxTotalPortions,
+            distinct * 3
+        );
+
+        int total = Random.Range(
+            minimum,
+            maximum + 1
+        );
+
+        int extras = total - distinct;
+
+        while (extras > 0)
+        {
+            List<int> withSpace = new List<int>();
+
+            foreach (int index in chosen)
+            {
+                if (currentOrderCounts[index] < 3)
+                    withSpace.Add(index);
+            }
+
+            if (withSpace.Count == 0)
+                break;
+
+            int chosenIndex = withSpace[
+                Random.Range(0, withSpace.Count)
+            ];
+
+            currentOrderCounts[chosenIndex]++;
+            extras--;
         }
     }
 
@@ -367,13 +435,16 @@ public class CustomerManager : MonoBehaviour
     {
         for (int i = 0; i < orderSlots.Length; i++)
         {
-            bool hasOrder =
+            bool shown =
                 i < currentOrderCounts.Length &&
                 currentOrderCounts[i] > 0;
 
-            orderSlots[i].SetActive(hasOrder);
+            if (orderSlots[i] != null)
+                orderSlots[i].SetActive(shown);
 
-            if (hasOrder)
+            if (shown &&
+                i < orderQtyTexts.Length &&
+                orderQtyTexts[i] != null)
             {
                 orderQtyTexts[i].text =
                     "x" + currentOrderCounts[i];
@@ -385,9 +456,10 @@ public class CustomerManager : MonoBehaviour
     {
         string message = "Nuevo pedido: ";
 
-        for (int i = 0; i < recipes.Length; i++)
+        for (int i = 0; i < currentOrderCounts.Length; i++)
         {
-            if (currentOrderCounts[i] > 0)
+            if (currentOrderCounts[i] > 0 &&
+                recipes[i] != null)
             {
                 message += recipes[i].displayName +
                     " x" + currentOrderCounts[i] + " | ";
@@ -397,33 +469,97 @@ public class CustomerManager : MonoBehaviour
         Debug.Log(message);
     }
 
-    // ACTIVAR GATO DISTRAIDO
+    // ACTIVAR EVENTO
     [ContextMenu("TEST - Activar gato distraido")]
     public void TriggerDistractedEvent()
     {
-        if (!Application.isPlaying)
+        if (!Application.isPlaying ||
+            isDistracted ||
+            eventUsedThisCustomer)
+        {
             return;
-
-        if (isDistracted || eventUsedThisCustomer)
-            return;
+        }
 
         eventUsedThisCustomer = true;
         isDistracted = true;
 
+        // Elegir entre 5 y 10 toques.
+        requiredBellTaps = Random.Range(
+            Mathf.Max(1, minBellTaps),
+            Mathf.Max(1, minBellTaps) +
+                Mathf.Max(0, maxBellTaps - minBellTaps) + 1
+        );
+
+        currentBellTaps = 0;
         distractedTimer = distractedDuration;
 
         if (distractedPanel != null)
             distractedPanel.SetActive(true);
 
-        Debug.Log("¡Evento Gato Distraido activado!");
+        UpdateDistractedMessage();
+
+        Debug.Log(
+            "GATO DISTRAIDO: necesitas " +
+            requiredBellTaps + " toques en " +
+            distractedDuration + " segundos."
+        );
     }
 
-    // BOTON CAMPANITA - EXITO
+        
+    void UpdateDistractedMessage()
+    {
+        if (distractedMessage != null)
+        {
+            distractedMessage.text = "¡MICHI DISTRAÍDO!";
+        }
+
+        if (distractedInstructions != null)
+        {
+            distractedInstructions.text =
+                "¡Toca la campanita!\n" +
+                currentBellTaps + " / " +
+                requiredBellTaps + " toques\n" +
+                "Tiempo: " +
+                Mathf.CeilToInt(
+                    Mathf.Max(0f, distractedTimer)
+                ) + "s";
+        }
+    }
+
+
+    // BOTON CAMPANITA
     public void RingBell()
     {
         if (!isDistracted)
             return;
 
+        // No aceptar toques fuera del tiempo.
+        if (distractedTimer <= 0f)
+        {
+            FailDistractedEvent();
+            return;
+        }
+
+        currentBellTaps++;
+
+        Debug.Log(
+            "Campanita: " + currentBellTaps +
+            "/" + requiredBellTaps
+        );
+
+        if (currentBellTaps >= requiredBellTaps)
+        {
+            CompleteDistractedEvent();
+        }
+        else
+        {
+            UpdateDistractedMessage();
+        }
+    }
+
+    // EXITO
+    void CompleteDistractedEvent()
+    {
         isDistracted = false;
         doublePatienceSpeed = false;
 
@@ -431,14 +567,17 @@ public class CustomerManager : MonoBehaviour
             distractedPanel.SetActive(false);
 
         Debug.Log(
-            "¡El gatito volvio a prestar atencion! " +
-            "Propina extra pendiente de conectar."
+            "¡Gato distraido superado! " +
+            "Paciencia normal."
         );
     }
 
-    // FALLA DEL EVENTO
+    // FRACASO
     void FailDistractedEvent()
     {
+        if (!isDistracted)
+            return;
+
         isDistracted = false;
         doublePatienceSpeed = true;
 
@@ -446,44 +585,58 @@ public class CustomerManager : MonoBehaviour
             distractedPanel.SetActive(false);
 
         Debug.Log(
-            "¡No tocaste la campanita! " +
-            "La paciencia baja al doble."
+            "¡Fallaste el evento! " +
+            "Paciencia al doble en restaurante y cocina."
         );
     }
 
     public void PrepareOrder()
     {
-        if (currentOrderCounts == null)
+        if (currentOrderCounts == null ||
+            currentPatience <= 0f ||
+            isDistracted)
         {
-            Debug.LogError("No se puede preparar: el pedido del cliente aún no está listo.");
-            return;
-        }
-
-        if (currentPatience <= 0f)
-        {
-            Debug.Log("No se puede preparar: el cliente ya se fue.");
-            return;
-        }
-
-        if (isDistracted)
-        {
-            Debug.Log("No se puede preparar todavía: toca la campana para atender al cliente.");
             return;
         }
 
         CustomerOrderSession.SaveOrder(
             recipes,
             currentOrderCounts,
-            customerNameText.text,
-            customerImage.sprite,
+            customerNameText != null
+                ? customerNameText.text : "",
+            customerImage != null
+                ? customerImage.sprite : null,
             currentPatience,
-            maxPatience
+            maxPatience,
+            doublePatienceSpeed ? 2f : 1f
         );
-
-        Debug.Log("Entrando a preparar el pedido.");
 
         SceneManager.LoadScene(
             "SC_CustomerPreparation_Test"
         );
+    }
+
+    [ContextMenu("TEST - Perder cliente mostrador")]
+    public void TestLoseCustomer()
+    {
+        if (!Application.isPlaying)
+            return;
+
+        isDistracted = false;
+
+        if (distractedPanel != null)
+            distractedPanel.SetActive(false);
+
+        currentPatience = 0f;
+    }
+
+    [ContextMenu("TEST - Aplicar dia configurado")]
+    public void TestDayDifficulty()
+    {
+        if (!Application.isPlaying)
+            return;
+
+        ConfigureDifficulty();
+        NewCustomer();
     }
 }

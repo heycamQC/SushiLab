@@ -28,45 +28,62 @@ public class KitchenOrderUI : MonoBehaviour
     {
         if (EconomyManager.Instance != null)
         {
-            EconomyManager.Instance.OnBalanceChanged += UpdateSushiDollarsText;
-            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+            EconomyManager.Instance.OnBalanceChanged +=
+                UpdateSushiDollarsText;
+
+            UpdateSushiDollarsText(
+                EconomyManager.Instance.Balance
+            );
         }
     }
 
     private void OnDisable()
     {
         if (EconomyManager.Instance != null)
-            EconomyManager.Instance.OnBalanceChanged -= UpdateSushiDollarsText;
+        {
+            EconomyManager.Instance.OnBalanceChanged -=
+                UpdateSushiDollarsText;
+        }
     }
 
     void Start()
     {
         if (EconomyManager.Instance != null)
-            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+        {
+            UpdateSushiDollarsText(
+                EconomyManager.Instance.Balance
+            );
+        }
 
         ShowOrder();
 
         if (CustomerOrderSession.hasOrder)
         {
-            // Usar la paciencia maxima del restaurante
             maxPatience = Mathf.Max(
                 1f,
                 CustomerOrderSession.maxPatience
             );
 
-            patienceSlider.minValue = 0f;
-            patienceSlider.maxValue = 1f;
+            if (patienceSlider != null)
+            {
+                patienceSlider.minValue = 0f;
+                patienceSlider.maxValue = 1f;
 
-            patienceSlider.value = Mathf.Clamp01(
-                CustomerOrderSession.GetRemainingPatience() / maxPatience
-            );
+                patienceSlider.value = Mathf.Clamp01(
+                    CustomerOrderSession.GetRemainingPatience()
+                    / maxPatience
+                );
+            }
         }
     }
 
     private void UpdateSushiDollarsText(int balance)
     {
         if (sushiDollarsText != null)
-            sushiDollarsText.text = "$ " + balance + " Sushi Dolares";
+        {
+            sushiDollarsText.text =
+                "$ " + balance + " Sushi Dolares";
+        }
     }
 
     void Update()
@@ -77,17 +94,25 @@ public class KitchenOrderUI : MonoBehaviour
         float remaining =
             CustomerOrderSession.GetRemainingPatience();
 
-        patienceSlider.value =
-            Mathf.Clamp01(remaining / maxPatience);
+        if (patienceSlider != null)
+        {
+            patienceSlider.value =
+                Mathf.Clamp01(remaining / maxPatience);
+        }
 
         if (remaining <= 0f)
         {
             returning = true;
 
-            Debug.Log("El cliente se fue mientras preparabas.");
+            Debug.Log(
+                "El cliente se fue mientras preparabas."
+            );
 
-            CustomerOrderSession.ClearOrder();
+            // Guardamos que el cliente se perdio.
+            CustomerOrderSession.MarkLost();
 
+            // NO limpiamos el pedido aqui.
+            // CustomerManager registrara la perdida al volver.
             SceneManager.LoadScene(restaurantSceneName);
         }
     }
@@ -98,9 +123,10 @@ public class KitchenOrderUI : MonoBehaviour
         {
             Debug.Log("No hay un pedido activo.");
 
-            for (int i = 0; i < orderSlots.Length; i++)
+            foreach (GameObject slot in orderSlots)
             {
-                orderSlots[i].SetActive(false);
+                if (slot != null)
+                    slot.SetActive(false);
             }
 
             return;
@@ -114,15 +140,23 @@ public class KitchenOrderUI : MonoBehaviour
                 i < quantities.Length &&
                 quantities[i] > 0;
 
-            orderSlots[i].SetActive(requested);
+            if (orderSlots[i] != null)
+                orderSlots[i].SetActive(requested);
 
             if (!requested)
                 continue;
 
-            orderQtyTexts[i].text = "x" + quantities[i];
+            if (i < orderQtyTexts.Length &&
+                orderQtyTexts[i] != null)
+            {
+                orderQtyTexts[i].text =
+                    "x" + quantities[i];
+            }
 
             if (i < recipeSprites.Length &&
-                recipeSprites[i] != null)
+                recipeSprites[i] != null &&
+                i < orderImages.Length &&
+                orderImages[i] != null)
             {
                 orderImages[i].sprite = recipeSprites[i];
                 orderImages[i].preserveAspect = true;
