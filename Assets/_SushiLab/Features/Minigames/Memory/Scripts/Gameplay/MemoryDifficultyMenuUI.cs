@@ -7,6 +7,9 @@ public class MemoryDifficultyMenuUI : MonoBehaviour
     [Header("Controlador del minijuego")]
     [SerializeField] private MemoryGameController gameController;
 
+    [Header("Dificultad Facil")]
+    [SerializeField] private Button easyPlayButton;
+
     [Header("Dificultad Normal")]
     [SerializeField] private Button normalPlayButton;
     [SerializeField] private GameObject normalLockedGroup;
@@ -30,7 +33,17 @@ public class MemoryDifficultyMenuUI : MonoBehaviour
             return;
         }
 
-        // Comprobar si Normal esta desbloqueado.
+        // Dificultad Facil
+        bool easyUnlocked = gameController.IsDifficultyUnlocked(
+            MemoryGameController.MemoryDifficulty.Easy
+        );
+
+        if (easyPlayButton != null)
+        {
+            easyPlayButton.interactable = easyUnlocked;
+        }
+
+        // Dificultad Normal
         bool normalUnlocked = gameController.IsDifficultyUnlocked(
             MemoryGameController.MemoryDifficulty.Normal
         );
@@ -45,7 +58,7 @@ public class MemoryDifficultyMenuUI : MonoBehaviour
             normalLockedGroup.SetActive(!normalUnlocked);
         }
 
-        // Comprobar si Dificil esta desbloqueado.
+        // Dificultad Dificil
         bool hardUnlocked = gameController.IsDifficultyUnlocked(
             MemoryGameController.MemoryDifficulty.Hard
         );

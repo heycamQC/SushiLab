@@ -5943,7 +5943,6 @@ MonoBehaviour:
   hardTimeLimitSeconds: 120
   difficultySelectionPanel: {fileID: 2022152914}
   defaultDifficulty: 0
-  testRestaurantDay: 20
   timerText: {fileID: 1481727395}
   hudAttemptsText: {fileID: 1055688223}
   hudPairsText: {fileID: 268323551}
@@ -9502,6 +9501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoryDifficultyMenuUI
   gameController: {fileID: 1182720549}
+  easyPlayButton: {fileID: 1120944600}
   normalPlayButton: {fileID: 1343399774}
   normalLockedGroup: {fileID: 1375001243}
   hardPlayButton: {fileID: 1075737980}
