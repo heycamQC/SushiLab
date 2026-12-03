@@ -29,6 +29,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_SushiLab/Features/Minigames/TicTacToe/Scenes/MG_TicTacToe.unity
     guid: b12718bf0470fd14cb7be26338a667ae
+  - enabled: 1
+    path: Assets/_SushiLab/Features/Restaurant/Customers/Scenes/SC_Customers_Test.unity
+    guid: 121f865e28f5f854d81cd5f19839177a
+  - enabled: 1
+    path: Assets/_SushiLab/Features/Restaurant/Customers/Scenes/SC_CustomerPreparation_Test.unity
+    guid: 3021edce05d96b7418c75f0a4a4ca7e2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
