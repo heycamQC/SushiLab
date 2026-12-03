@@ -257,19 +257,20 @@ public class PrepStation : MonoBehaviour
             matchingRecipes.Add(recipe);
         }
 
+
         // Ninguna receta coincide con esta accion.
         if (matchingRecipes.Count == 0)
         {
             if (action == RecipeStepType.AddIngredient)
             {
-                hasError = true;
-
+                // El ingrediente se rechaza y no afecta
+                // la preparacion que ya llevamos.
                 SetStatus(
-                    "Ingrediente fuera de orden. Puedes descartar."
+                    "Ingrediente incorrecto. Intenta con otro."
                 );
 
                 Debug.Log(
-                    "Ingrediente incorrecto: "
+                    "Ingrediente rechazado: "
                     + ingredient.displayName
                 );
             }
@@ -280,6 +281,29 @@ public class PrepStation : MonoBehaviour
 
             return;
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         // Conservar solamente las recetas compatibles.
         possibleRecipes = matchingRecipes;
