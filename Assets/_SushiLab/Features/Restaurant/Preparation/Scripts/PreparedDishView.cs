@@ -8,6 +8,9 @@ public class PreparedDishView : MonoBehaviour
     [SerializeField] private Image imageRiceMound;
     [SerializeField] private Image imageNigiriFinal;
 
+    [Header("Unagi Nigiri")]
+    [SerializeField] private Sprite unagiNoSauceSprite;
+
     [Header("Imagenes del Maki")]
     [SerializeField] private Image imageRollNori;
     [SerializeField] private Image imageRollRice;
@@ -48,6 +51,21 @@ public class PreparedDishView : MonoBehaviour
         if (imageRiceMound != null)
             imageRiceMound.enabled = true;
     }
+
+
+    public void ShowUnagiNoSauce()
+    {
+        if (imageNigiriFinal == null ||
+            unagiNoSauceSprite == null)
+            return;
+
+        ClearView();
+
+        imageNigiriFinal.sprite = unagiNoSauceSprite;
+        imageNigiriFinal.color = Color.white;
+        imageNigiriFinal.enabled = true;
+    }
+
 
     // NIGIRI: mostrar la porcion terminada.
     public void ShowFinal(RecipeData recipe)
