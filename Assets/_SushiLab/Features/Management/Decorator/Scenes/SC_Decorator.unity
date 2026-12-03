@@ -279,6 +279,7 @@ GameObject:
   m_Component:
   - component: {fileID: 49175136}
   - component: {fileID: 49175137}
+  - component: {fileID: 49175138}
   m_Layer: 0
   m_Name: DecoratorManager
   m_TagString: Untagged
@@ -417,11 +418,23 @@ MonoBehaviour:
   hideButtonText: {fileID: 1395458979}
   selectedTabColor: {r: 0.65882355, g: 0.70980394, b: 0.5411765, a: 1}
   normalTabColor: {r: 0.89411765, g: 0.7176471, b: 0.5058824, a: 1}
-  demoMode: 1
+  demoMode: 0
   demoStartingBalance: 1000
-  wallet: {fileID: 0}
-  enableConnectedPurchases: 0
-  returnScene: SC_MainMenu
+  wallet: {fileID: 49175138}
+  enableConnectedPurchases: 1
+  returnScene: SC_Restaurant
+--- !u!114 &49175138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49175135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26a7d28e30f7a0448ce97e27c8850a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecoratorEconomyWallet
 --- !u!1 &102242616
 GameObject:
   m_ObjectHideFlags: 0

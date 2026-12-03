@@ -129,4 +129,8 @@ public class RestaurantHubController : MonoBehaviour
         panelInventory.SetActive(false);
         panelApplications.SetActive(true);
     }
+    public void OpenDecoration()
+    {
+        SceneManager.LoadScene("SC_Decorator");
+    }
 }
