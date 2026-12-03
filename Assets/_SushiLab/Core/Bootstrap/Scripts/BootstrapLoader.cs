@@ -29,17 +29,10 @@ public class BootstrapLoader : MonoBehaviour
  private void OnLoginSuccess(LoginResult result)
 {
     Debug.Log("PlayFab Login OK");
-    
-    // Aquí conectamos la economía a PlayFab
-    if (EconomyManager.Instance != null)
-    {
-        // startingBalance es 50 por defecto
-        EconomyManager.Instance.Initialize(new PlayFabUserDataBackend(50)); 
-    }
-    EconomyManager.Instance.Initialize(new PlayFabUserDataBackend(50), () =>
-{
-    Debug.Log("Economía lista y sincronizada con PlayFab.");
-});
+
+    EconomyManager.InitializeWhenAvailable(
+        new PlayFabUserDataBackend(50),
+        () => Debug.Log("Economía lista y sincronizada con PlayFab."));
 }
 
     private void OnLoginFailure(PlayFabError error)

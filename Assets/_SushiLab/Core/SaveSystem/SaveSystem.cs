@@ -27,11 +27,20 @@ public static class SaveSystem
     public static void SaveIngredient(string id, int amount)
     {
         PlayerPrefs.SetInt(KEY_INVENTORY + id, amount);
+        PlayerPrefs.Save();
     }
 
     public static int LoadIngredient(string id)
     {
         return PlayerPrefs.GetInt(KEY_INVENTORY + id, 0);
+    }
+
+    public static int LoadIngredient(string id, int defaultAmount)
+    {
+        return PlayerPrefs.GetInt(
+            KEY_INVENTORY + id,
+            defaultAmount
+        );
     }
 
     public static void DeleteSave()

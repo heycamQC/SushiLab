@@ -1,10 +1,13 @@
-
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PrepStation : MonoBehaviour
 {
+    private const int IngredientUseCost = 2;
+
     [Header("Recetas disponibles")]
     [SerializeField]
     private List<RecipeData> availableRecipes =
@@ -21,6 +24,16 @@ public class PrepStation : MonoBehaviour
     [Header("Bandeja de espera")]
     [SerializeField] private WaitingTray waitingTray;
 
+    [Header("Inventario")]
+    [SerializeField, Range(1, 100)] private int ingredientUsePercent = 5;
+    [SerializeField, Range(0, 100)] private int lowStockThresholdPercent = 80;
+    [SerializeField] private GameObject lowStockAlert;
+    [SerializeField] private Sprite lowStockAlertSprite;
+
+    [Header("Tienda")]
+    [SerializeField] private GameObject shopPanel;
+    [SerializeField] private Button openShopButton;
+
     private int currentStep;
     private bool hasError;
 
@@ -31,8 +44,60 @@ public class PrepStation : MonoBehaviour
     // Receta reconocida al terminar la preparacion.
     private RecipeData completedRecipe;
 
+    private void Awake()
+    {
+        if (lowStockAlert == null && lowStockAlertSprite != null)
+        {
+            GameObject alertObject = new GameObject(
+                "LowStockAlert",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image)
+            );
+
+            alertObject.transform.SetParent(transform, false);
+
+            RectTransform alertRect =
+                alertObject.GetComponent<RectTransform>();
+            alertRect.anchorMin = Vector2.one;
+            alertRect.anchorMax = Vector2.one;
+            alertRect.pivot = Vector2.one;
+            alertRect.anchoredPosition = new Vector2(-60f, -80f);
+            alertRect.sizeDelta = new Vector2(70f, 86f);
+
+            Image alertImage = alertObject.GetComponent<Image>();
+            alertImage.sprite = lowStockAlertSprite;
+            alertImage.preserveAspect = true;
+            alertImage.raycastTarget = false;
+
+            lowStockAlert = alertObject;
+            lowStockAlert.SetActive(false);
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (openShopButton != null)
+            openShopButton.onClick.AddListener(OpenShopPanel);
+
+        if (InventoryManager.Instance != null)
+            InventoryManager.Instance.OnStockChanged += HandleStockChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (openShopButton != null)
+            openShopButton.onClick.RemoveListener(OpenShopPanel);
+
+        if (InventoryManager.Instance != null)
+            InventoryManager.Instance.OnStockChanged -= HandleStockChanged;
+    }
+
     private void Start()
     {
+        if (shopPanel != null)
+            shopPanel.SetActive(false);
+
         ResetPreparation();
     }
 
@@ -42,7 +107,98 @@ public class PrepStation : MonoBehaviour
         if (ingredient == null)
             return;
 
+        if (waitingTray != null && waitingTray.IsClosed)
+        {
+            SetStatus("Pedido entregado. Espera el siguiente pedido.");
+            return;
+        }
+
+        if (completedRecipe != null)
+        {
+            SetStatus("Primero debes emplatar o descartar.");
+            return;
+        }
+
+        if (possibleRecipes.Count == 0)
+        {
+            SetStatus("No hay recetas disponibles.");
+            return;
+        }
+
+        InventoryManager inventory = InventoryManager.Instance;
+
+        if (inventory == null)
+        {
+            SetStatus("No se pudo usar el ingrediente: falta el inventario.");
+            Debug.LogError("PrepStation: InventoryManager no esta disponible.");
+            return;
+        }
+
+        if (string.IsNullOrEmpty(ingredient.id) ||
+            !inventory.HasEnough(
+                ingredient.id,
+                ingredientUsePercent))
+        {
+            SetStatus(
+                ingredient.displayName
+                + " esta agotado. Abre la tienda para rellenarlo."
+            );
+            UpdateLowStockAlert();
+            return;
+        }
+
+        if (EconomyManager.Instance == null)
+        {
+            SetStatus("No se pudo cobrar: falta el sistema de economia.");
+            Debug.LogError("PrepStation: EconomyManager no esta disponible.");
+            return;
+        }
+
+        string transactionId = "ingredient_use_" + Guid.NewGuid();
+
+        if (!EconomyManager.Instance.TrySpend(
+                IngredientUseCost,
+                transactionId))
+        {
+            SetStatus("Necesitas 2 Sushi Dolares para usar un ingrediente.");
+            return;
+        }
+
+        if (!inventory.TryConsumePercent(
+                ingredient.id,
+                ingredientUsePercent))
+        {
+            if (!EconomyManager.Instance.AddSushiDollars(
+                    IngredientUseCost,
+                    "ingredient_refund_" + Guid.NewGuid()))
+            {
+                Debug.LogError(
+                    "PrepStation: no se pudo reembolsar el costo del ingrediente."
+                );
+            }
+
+            SetStatus("No se pudo descontar el ingrediente del inventario.");
+            return;
+        }
+
         TryAdvance(RecipeStepType.AddIngredient, ingredient);
+    }
+
+    public void OpenShopPanel()
+    {
+        if (shopPanel == null)
+        {
+            Debug.LogError("PrepStation: asigna el panel de tienda en el Inspector.", this);
+            return;
+        }
+
+        shopPanel.SetActive(true);
+    }
+
+    public void CloseShopPanel()
+    {
+        if (shopPanel != null)
+            shopPanel.SetActive(false);
     }
 
     // Boton Enrollar.
@@ -317,6 +473,8 @@ public class PrepStation : MonoBehaviour
             SetStatus("No hay recetas disponibles.");
         else
             SetStatus("Arrastra un ingrediente para comenzar.");
+
+        UpdateLowStockAlert();
     }
 
     // Conservamos este metodo para los botones
@@ -348,5 +506,67 @@ public class PrepStation : MonoBehaviour
     {
         if (preparationStatus != null)
             preparationStatus.text = message;
+    }
+
+    private void HandleStockChanged(string ingredientId, int stockPercent)
+    {
+        UpdateLowStockAlert();
+    }
+
+    private void UpdateLowStockAlert()
+    {
+        if (lowStockAlert == null)
+            return;
+
+        InventoryManager inventory = InventoryManager.Instance;
+        bool showAlert = inventory == null;
+
+        if (inventory != null)
+        {
+            if (manualTestMode)
+            {
+                showAlert = HasLowIngredientStock(testRecipe, inventory);
+            }
+            else
+            {
+                foreach (RecipeData recipe in availableRecipes)
+                {
+                    if (HasLowIngredientStock(recipe, inventory))
+                    {
+                        showAlert = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        lowStockAlert.SetActive(showAlert);
+    }
+
+    private bool HasLowIngredientStock(
+        RecipeData recipe,
+        InventoryManager inventory)
+    {
+        if (recipe == null || recipe.orderedSteps == null)
+            return false;
+
+        foreach (RecipeStep step in recipe.orderedSteps)
+        {
+            if (step == null ||
+                step.stepType != RecipeStepType.AddIngredient ||
+                step.ingredient == null ||
+                string.IsNullOrEmpty(step.ingredient.id))
+            {
+                continue;
+            }
+
+            if (inventory.GetStockPercent(step.ingredient.id) <=
+                lowStockThresholdPercent)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

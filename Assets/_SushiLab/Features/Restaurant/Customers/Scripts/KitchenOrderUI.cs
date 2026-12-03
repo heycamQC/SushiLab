@@ -17,14 +17,33 @@ public class KitchenOrderUI : MonoBehaviour
     [Header("Paciencia")]
     public Slider patienceSlider;
     public float maxPatience = 30f;
+    public TMP_Text sushiDollarsText;
 
     [Header("Escena del restaurante")]
     public string restaurantSceneName = "SC_Customers_Test";
 
     private bool returning = false;
 
+    private void OnEnable()
+    {
+        if (EconomyManager.Instance != null)
+        {
+            EconomyManager.Instance.OnBalanceChanged += UpdateSushiDollarsText;
+            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EconomyManager.Instance != null)
+            EconomyManager.Instance.OnBalanceChanged -= UpdateSushiDollarsText;
+    }
+
     void Start()
     {
+        if (EconomyManager.Instance != null)
+            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+
         ShowOrder();
 
         if (CustomerOrderSession.hasOrder)
@@ -42,6 +61,12 @@ public class KitchenOrderUI : MonoBehaviour
                 CustomerOrderSession.GetRemainingPatience() / maxPatience
             );
         }
+    }
+
+    private void UpdateSushiDollarsText(int balance)
+    {
+        if (sushiDollarsText != null)
+            sushiDollarsText.text = "$ " + balance + " Sushi Dolares";
     }
 
     void Update()

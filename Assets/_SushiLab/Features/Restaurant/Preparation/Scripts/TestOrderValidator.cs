@@ -191,6 +191,28 @@ public class TestOrderValidator : MonoBehaviour
             return;
         }
 
+        if (CustomerOrderSession.hasOrder &&
+            !TryRewardOrder(out message))
+        {
+            SetResult(message);
+            return;
+        }
+
+        if (CustomerOrderSession.hasOrder)
+        {
+            if (DayFlowManager.Instance != null)
+            {
+                DayFlowManager.Instance.RegisterOrderCompleted();
+            }
+            else
+            {
+                Debug.LogError(
+                    "TestOrderValidator: DayFlowManager no está disponible; "
+                    + "no se pudo registrar la orden del día."
+                );
+            }
+        }
+
         // Confirmar la entrega
         orderDelivered = true;
 
@@ -208,6 +230,52 @@ public class TestOrderValidator : MonoBehaviour
 
             SceneManager.LoadScene(restaurantSceneName);
         }
+    }
+
+    private bool TryRewardOrder(out string message)
+    {
+        EconomyManager economy = EconomyManager.Instance;
+
+        if (economy == null)
+        {
+            message = "No se pudo entregar: el sistema de economia no esta disponible.";
+            Debug.LogError("TestOrderValidator: EconomyManager no esta disponible.");
+            return false;
+        }
+
+        RecipeData[] recipes = CustomerOrderSession.recipes;
+        int[] quantities = CustomerOrderSession.quantities;
+
+        if (recipes == null || quantities == null ||
+            recipes.Length != quantities.Length)
+        {
+            message = "No se pudo calcular el pago: el pedido tiene datos incompletos.";
+            Debug.LogError("TestOrderValidator: datos incompletos en CustomerOrderSession.");
+            return false;
+        }
+
+        int reward = 0;
+
+        for (int i = 0; i < recipes.Length; i++)
+        {
+            if (recipes[i] == null || quantities[i] <= 0)
+                continue;
+
+            reward += recipes[i].basePrice * quantities[i];
+        }
+
+        if (reward > 0 &&
+            !economy.AddSushiDollars(
+                reward,
+                "restaurant_order_" + Guid.NewGuid()))
+        {
+            message = "No se pudo acreditar el pago del pedido.";
+            Debug.LogError("TestOrderValidator: fallo al acreditar " + reward + " Sushi Dolares.");
+            return false;
+        }
+
+        message = "Pedido validado. Pago: " + reward + " Sushi Dolares.";
+        return true;
     }
 
     // Validar el pedido preparado

@@ -5796,6 +5796,12 @@ MonoBehaviour:
   dishView: {fileID: 2030976978989389574}
   preparationStatus: {fileID: 8543627725507678651}
   waitingTray: {fileID: 2431836744499810197}
+  ingredientUsePercent: 5
+  lowStockThresholdPercent: 80
+  lowStockAlert: {fileID: 0}
+  lowStockAlertSprite: {fileID: -690600558206013080, guid: 3b5f2e2ebff719841b3134c79eab99ac, type: 3}
+  shopPanel: {fileID: 0}
+  openShopButton: {fileID: 0}
 --- !u!1 &8486216318862715321
 GameObject:
   m_ObjectHideFlags: 0

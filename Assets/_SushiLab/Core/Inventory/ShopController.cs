@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopController : MonoBehaviour
 {
@@ -14,9 +15,34 @@ public class ShopController : MonoBehaviour
     [Tooltip("Cambia este número para probar el bloqueo de los candados.")]
     [SerializeField] private int diaActualDePrueba = 1;
 
+    [Header("Cerrar tienda")]
+    [SerializeField] private Button botonCerrar;
+    [SerializeField] private GameObject panelTienda;
+
+    private readonly List<ShopItemUI> itemsGenerados =
+        new List<ShopItemUI>();
+
     private void OnEnable()
     {
+        if (botonCerrar != null)
+            botonCerrar.onClick.AddListener(CerrarTienda);
+
         PoblarTienda();
+    }
+
+    private void OnDisable()
+    {
+        if (botonCerrar != null)
+            botonCerrar.onClick.RemoveListener(CerrarTienda);
+    }
+
+    public void CerrarTienda()
+    {
+        GameObject panel = panelTienda != null
+            ? panelTienda
+            : gameObject;
+
+        panel.SetActive(false);
     }
 
     private void PoblarTienda()
@@ -39,10 +65,13 @@ public class ShopController : MonoBehaviour
             return;
         }
 
-        foreach (Transform child in contenedorItems)
+        foreach (ShopItemUI item in itemsGenerados)
         {
-            Destroy(child.gameObject);
+            if (item != null)
+                Destroy(item.gameObject);
         }
+
+        itemsGenerados.Clear();
 
         foreach (var ingrediente in catalogoIngredientes)
         {
@@ -50,6 +79,7 @@ public class ShopController : MonoBehaviour
             {
                 ShopItemUI nuevoItem = Instantiate(prefabShopItem, contenedorItems);
                 nuevoItem.Configurar(ingrediente, diaActualDePrueba);
+                itemsGenerados.Add(nuevoItem);
             }
         }
     }

@@ -15,6 +15,7 @@ public class CustomerManager : MonoBehaviour
     public TMP_Text customerNameText;
     public Image customerImage;
     public Slider patienceSlider;
+    public TMP_Text sushiDollarsText;
 
     [Header("Clientes")]
     public Sprite[] customerSprites;
@@ -67,8 +68,26 @@ public class CustomerManager : MonoBehaviour
 
     private float distractedTimer;
 
+    private void OnEnable()
+    {
+        if (EconomyManager.Instance != null)
+        {
+            EconomyManager.Instance.OnBalanceChanged += UpdateSushiDollarsText;
+            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EconomyManager.Instance != null)
+            EconomyManager.Instance.OnBalanceChanged -= UpdateSushiDollarsText;
+    }
+
     void Start()
     {
+        if (EconomyManager.Instance != null)
+            UpdateSushiDollarsText(EconomyManager.Instance.Balance);
+
         currentOrderCounts = new int[recipes.Length];
 
         SetupOrderIcons();
@@ -84,11 +103,30 @@ public class CustomerManager : MonoBehaviour
         CustomerOrderSession.ClearOrder();
 
         ConfigureDifficulty();
+
+        if (DayFlowManager.Instance != null &&
+            DayFlowManager.Instance.IsDayCompleted)
+        {
+            return;
+        }
+
         NewCustomer();
+    }
+
+    private void UpdateSushiDollarsText(int balance)
+    {
+        if (sushiDollarsText != null)
+            sushiDollarsText.text = "$ " + balance;
     }
 
     void Update()
     {
+        if (DayFlowManager.Instance != null &&
+            DayFlowManager.Instance.IsDayCompleted)
+        {
+            return;
+        }
+
         if (recipes.Length == 0 || maxPatience <= 0f)
             return;
 
@@ -100,7 +138,7 @@ public class CustomerManager : MonoBehaviour
             if (distractedMessage != null)
             {
                 distractedMessage.text =
-                    "¡MICHI DISTRAIDO! Tiempo: " +
+                    "¡MICHI DISTRAIDO! Toca la campana para continuar. Tiempo: " +
                     Mathf.CeilToInt(
                         Mathf.Max(0f, distractedTimer)
                     ) + "s";
@@ -133,6 +171,9 @@ public class CustomerManager : MonoBehaviour
 
     void ConfigureDifficulty()
     {
+        if (DayFlowManager.Instance != null)
+            currentDay = DayFlowManager.Instance.CurrentDay;
+
         if (currentDay <= 10)
         {
             maxDistinctRecipes = 1;
@@ -207,6 +248,12 @@ public class CustomerManager : MonoBehaviour
 
     public void NewCustomer()
     {
+        if (DayFlowManager.Instance != null &&
+            DayFlowManager.Instance.IsDayCompleted)
+        {
+            return;
+        }
+
         if (recipes.Length == 0 || maxTotalPortions < 1)
             return;
 
@@ -406,10 +453,21 @@ public class CustomerManager : MonoBehaviour
 
     public void PrepareOrder()
     {
-        if (currentOrderCounts == null ||
-            currentPatience <= 0f ||
-            isDistracted)
+        if (currentOrderCounts == null)
         {
+            Debug.LogError("No se puede preparar: el pedido del cliente aún no está listo.");
+            return;
+        }
+
+        if (currentPatience <= 0f)
+        {
+            Debug.Log("No se puede preparar: el cliente ya se fue.");
+            return;
+        }
+
+        if (isDistracted)
+        {
+            Debug.Log("No se puede preparar todavía: toca la campana para atender al cliente.");
             return;
         }
 

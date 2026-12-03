@@ -59,7 +59,7 @@ public class MainMenuController : MonoBehaviour
 
     public void IrAlRestaurante()
     {
-        SceneManager.LoadScene("SC_Restaurant");
+        SceneManager.LoadScene("SC_Customers_Test");
     }
 
     public void IrAlArcade()

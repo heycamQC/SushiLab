@@ -49,8 +49,6 @@ public class ShopItemUI : MonoBehaviour
             if (!estaDesbloqueado) textoDiaDesbloqueo.text = $"Día {datos.unlockDay}";
         }
 
-        botonComprar.interactable = estaDesbloqueado;
-
         // Escuchamos cuando el inventario cambie para actualizar el stock
         if (InventoryManager.Instance != null)
         {
@@ -74,10 +72,23 @@ public class ShopItemUI : MonoBehaviour
 
     private void ActualizarStockUI()
     {
-        if (textoStock != null && InventoryManager.Instance != null)
+        if (InventoryManager.Instance == null || datosIngrediente == null)
+            return;
+
+        int stockPercent = InventoryManager.Instance.GetStockPercent(
+            datosIngrediente.id
+        );
+
+        if (textoStock != null)
         {
-            int cantidad = InventoryManager.Instance.GetQuantity(datosIngrediente.id);
-            textoStock.text = $"Tienes: {cantidad}";
+            textoStock.text = $"Stock: {stockPercent}%";
+        }
+
+        if (botonComprar != null)
+        {
+            botonComprar.interactable =
+                estaDesbloqueado &&
+                stockPercent < InventoryManager.FullStockPercent;
         }
     }
 
@@ -94,6 +105,13 @@ public class ShopItemUI : MonoBehaviour
     {
         if (EconomyManager.Instance == null || InventoryManager.Instance == null) return;
 
+        if (InventoryManager.Instance.GetStockPercent(datosIngrediente.id) >=
+            InventoryManager.FullStockPercent)
+        {
+            ActualizarStockUI();
+            return;
+        }
+
         if (!EconomyManager.Instance.CanAfford(datosIngrediente.price))
         {
             Debug.Log("No tienes suficiente dinero.");
@@ -105,10 +123,17 @@ public class ShopItemUI : MonoBehaviour
 
         if (EconomyManager.Instance.TrySpend(datosIngrediente.price, txId))
         {
-            InventoryManager.Instance.Add(datosIngrediente.id, datosIngrediente.defaultUnits);
+            if (!InventoryManager.Instance.RefillToFull(datosIngrediente.id))
+            {
+                Debug.LogError(
+                    "ShopItemUI: no se pudo rellenar el stock de "
+                    + datosIngrediente.displayName
+                    + " despues de cobrar."
+                );
+                return;
+            }
+
             Debug.Log($"Compraste {datosIngrediente.displayName}");
-            
-            // El texto de stock se actualiza solo gracias al evento OnStockChanged
         }
     }
 
