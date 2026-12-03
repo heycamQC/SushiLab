@@ -88,6 +88,8 @@ public class WaitingTray : MonoBehaviour
                 portionPrefab,
                 contentPortions
             );
+            // Conectar el boton de esta tarjeta.
+            portionView.ConfigureRemoval(this, recipe);
 
             portionViews[recipe] = portionView;
         }
@@ -117,6 +119,61 @@ public class WaitingTray : MonoBehaviour
 
         return true;
     }
+
+    // Retira una sola porcion de la receta indicada.
+    public bool TryRemovePortion(RecipeData recipe)
+    {
+        if (isClosed || recipe == null)
+            return false;
+
+        // Buscar la ultima porcion emplatada de esa receta.
+        for (int i = portions.Count - 1; i >= 0; i--)
+        {
+            if (portions[i].recipe != recipe)
+                continue;
+
+            portions.RemoveAt(i);
+
+            int remaining = CountPortionsOf(recipe);
+
+            TrayPortionView view;
+
+            if (portionViews.TryGetValue(recipe, out view))
+            {
+                if (remaining == 0)
+                {
+                    // Ya no hay porciones: quitar la tarjeta.
+                    portionViews.Remove(recipe);
+
+                    if (view != null)
+                        Destroy(view.gameObject);
+                }
+                else if (view != null)
+                {
+                    // Todavia hay porciones: actualizar contador.
+                    view.Setup(
+                        recipe,
+                        remaining,
+                        HasErrorsForRecipe(recipe)
+                    );
+                }
+            }
+
+            // Actualizar contador general y ticket.
+            UpdateTrayUI();
+            OnTrayChanged?.Invoke();
+
+            Debug.Log(
+                "Porcion retirada: " + recipe.displayName
+                + " | Total bandeja: " + portions.Count
+            );
+
+            return true;
+        }
+
+        return false;
+    }
+
 
     // Cuenta las porciones de una receta.
     public int CountPortionsOf(RecipeData recipe)
