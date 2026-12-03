@@ -188,17 +188,28 @@ public class PrepStation : MonoBehaviour
         // Utilizamos la familia de las recetas compatibles.
         SushiFamily family = possibleRecipes[0].recipeFamily;
 
+
         if (family == SushiFamily.Nigiri)
         {
             if (completedRecipe != null)
             {
+                // Mostrar el nigiri terminado.
                 dishView.ShowFinal(completedRecipe);
+            }
+            else if (
+                currentStep == 2 &&
+                possibleRecipes[0].id == "unagi_nigiri")
+            {
+                // Anguila colocada, pero aun sin salsa.
+                dishView.ShowUnagiNoSauce();
             }
             else
             {
+                // Mostrar solamente el arroz.
                 dishView.ShowRice();
             }
         }
+
         else if (family == SushiFamily.Roll)
         {
             // Estados visuales del Maki Classic.
