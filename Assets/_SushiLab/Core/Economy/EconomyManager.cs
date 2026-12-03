@@ -10,15 +10,28 @@ public class EconomyManager : MonoBehaviour
     public int Balance { get; private set; }
     public event Action<int> OnBalanceChanged;
 
+    private static IBalanceBackend pendingBackend;
+    private static Action pendingReadyCallback;
+
     private readonly HashSet<string> processedTransactions = new HashSet<string>();
     private IBalanceBackend backend;
-
+ public int DailyEarnings { get; private set; }
+    public int DailyExpenses { get; private set; }
     private void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
         Balance = startingBalance;
+
+        if (pendingBackend != null)
+        {
+            IBalanceBackend backendToInitialize = pendingBackend;
+            Action callback = pendingReadyCallback;
+            pendingBackend = null;
+            pendingReadyCallback = null;
+            Initialize(backendToInitialize, callback);
+        }
     }
 
     // NUEVO: Se llama después de que PlayFab te da el Login OK
@@ -32,6 +45,26 @@ public class EconomyManager : MonoBehaviour
         });
     }
 
+    public static void InitializeWhenAvailable(
+        IBalanceBackend newBackend,
+        Action onReady = null)
+    {
+        if (newBackend == null)
+        {
+            Debug.LogError("EconomyManager: no se puede inicializar con un backend nulo.");
+            return;
+        }
+
+        if (Instance != null)
+        {
+            Instance.Initialize(newBackend, onReady);
+            return;
+        }
+
+        pendingBackend = newBackend;
+        pendingReadyCallback = onReady;
+    }
+
     public bool CanAfford(int amount) => amount >= 0 && Balance >= amount;
 
     public bool TrySpend(int amount, string transactionId)
@@ -40,10 +73,16 @@ public class EconomyManager : MonoBehaviour
 
         Balance -= amount;
         OnBalanceChanged?.Invoke(Balance);
+    DailyExpenses += amount;
 
         // NUEVO: Avisar a PlayFab
         backend?.Spend(amount, (ok, bal) => { if (ok) SetBalanceFromServer(bal); else Resync(); });
         return true;
+    }
+      public void ResetDailyStats()
+    {
+        DailyEarnings = 0;
+        DailyExpenses = 0;
     }
 
     public bool AddSushiDollars(int amount, string transactionId)
@@ -52,6 +91,7 @@ public class EconomyManager : MonoBehaviour
 
         Balance += amount;
         OnBalanceChanged?.Invoke(Balance);
+    DailyEarnings += amount;
 
         // NUEVO: Avisar a PlayFab
         backend?.Add(amount, (ok, bal) => { if (ok) SetBalanceFromServer(bal); else Resync(); });
