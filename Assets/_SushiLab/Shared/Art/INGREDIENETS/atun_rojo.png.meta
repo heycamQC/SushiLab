@@ -141,12 +141,12 @@ TextureImporter:
       name: atun_rojo_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 9
-        width: 1417
-        height: 1051
+        x: 179
+        y: 45
+        width: 1106
+        height: 923
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,99 +159,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: atun_rojo_1
-      rect:
-        serializedVersion: 2
-        x: 790
-        y: 1011
-        width: 16
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6abd9e79be70b6fb0800000000000000
-      internalID: -4653617081509880922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: atun_rojo_2
-      rect:
-        serializedVersion: 2
-        x: 1298
-        y: 551
-        width: 68
-        height: 137
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0b400c9775effb9e0800000000000000
-      internalID: -1603283290662370128
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: atun_rojo_3
-      rect:
-        serializedVersion: 2
-        x: 56
-        y: 506
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a008dea54ef4aa450800000000000000
-      internalID: 6100776487423410186
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: atun_rojo_4
-      rect:
-        serializedVersion: 2
-        x: 70
-        y: 437
-        width: 12
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 28617e648e9f73060800000000000000
-      internalID: 6933284927377446530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: cf8c34ba9eb575248a21f81fa467ec2b
     internalID: 0
     vertices: []
     indices: 
@@ -259,13 +171,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1484.0,"y":1060.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       atun_rojo_0: -8846873254878592349
-      atun_rojo_1: -4653617081509880922
-      atun_rojo_2: -1603283290662370128
-      atun_rojo_3: 6100776487423410186
-      atun_rojo_4: 6933284927377446530
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

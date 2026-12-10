@@ -18,41 +18,53 @@ public class PreparedDishView : MonoBehaviour
     [SerializeField] private Image imageRollUncut;
     [SerializeField] private Image imageRollCut;
 
+    [Header("Rellenos adicionales de Roll")]
+    [SerializeField] private Image imageRollSurimi;
+    [SerializeField] private Image imageRollAvocado;
+
+    [Header("California Roll")]
+    [SerializeField] private Image imageCaliforniaRollUncut;
+    [SerializeField] private Image imageCaliforniaRollCut;
+
+
+    // Metodo auxiliar para mostrar u ocultar una imagen.
+    private void SetImageVisible(Image image, bool visible)
+    {
+        if (image != null)
+            image.enabled = visible;
+    }
+
+
     // Oculta todas las imagenes de preparacion.
     public void ClearView()
     {
-        if (imageRiceMound != null)
-            imageRiceMound.enabled = false;
+        SetImageVisible(imageRiceMound, false);
+        SetImageVisible(imageNigiriFinal, false);
 
-        if (imageNigiriFinal != null)
-            imageNigiriFinal.enabled = false;
+        SetImageVisible(imageRollNori, false);
+        SetImageVisible(imageRollRice, false);
+        SetImageVisible(imageRollCucumber, false);
+        SetImageVisible(imageRollUncut, false);
+        SetImageVisible(imageRollCut, false);
 
-        if (imageRollNori != null)
-            imageRollNori.enabled = false;
+        SetImageVisible(imageRollSurimi, false);
+        SetImageVisible(imageRollAvocado, false);
 
-        if (imageRollRice != null)
-            imageRollRice.enabled = false;
-
-        if (imageRollCucumber != null)
-            imageRollCucumber.enabled = false;
-
-        if (imageRollUncut != null)
-            imageRollUncut.enabled = false;
-
-        if (imageRollCut != null)
-            imageRollCut.enabled = false;
+        SetImageVisible(imageCaliforniaRollUncut, false);
+        SetImageVisible(imageCaliforniaRollCut, false);
     }
 
-    // NIGIRI: mostrar el arroz moldeado.
+
+    // NIGIRI: mostrar arroz moldeado.
     public void ShowRice()
     {
         ClearView();
 
-        if (imageRiceMound != null)
-            imageRiceMound.enabled = true;
+        SetImageVisible(imageRiceMound, true);
     }
 
 
+    // UNAGI: anguila colocada, aun sin salsa.
     public void ShowUnagiNoSauce()
     {
         if (imageNigiriFinal == null ||
@@ -70,8 +82,9 @@ public class PreparedDishView : MonoBehaviour
     // NIGIRI: mostrar la porcion terminada.
     public void ShowFinal(RecipeData recipe)
     {
-        if (recipe == null || recipe.displaySprite == null
-            || imageNigiriFinal == null)
+        if (recipe == null ||
+            recipe.displaySprite == null ||
+            imageNigiriFinal == null)
             return;
 
         ClearView();
@@ -81,53 +94,92 @@ public class PreparedDishView : MonoBehaviour
         imageNigiriFinal.enabled = true;
     }
 
-    // MAKI: colocar el nori.
+
+    // ROLL: colocar el nori.
     public void ShowRollNori()
     {
         ClearView();
 
-        if (imageRollNori != null)
-            imageRollNori.enabled = true;
+        SetImageVisible(imageRollNori, true);
     }
 
-    // MAKI: extender el arroz sobre el nori.
+
+    // ROLL: extender el arroz sobre el nori.
     public void ShowRollRice()
     {
-        if (imageRollNori != null)
-            imageRollNori.enabled = true;
+        ClearView();
 
-        if (imageRollRice != null)
-            imageRollRice.enabled = true;
+        SetImageVisible(imageRollNori, true);
+        SetImageVisible(imageRollRice, true);
     }
 
-    // MAKI: colocar el relleno de pepino.
+
+    // MAKI CLASSIC: colocar pepino.
     public void ShowRollCucumber()
     {
-        if (imageRollNori != null)
-            imageRollNori.enabled = true;
+        ShowRollRice();
 
-        if (imageRollRice != null)
-            imageRollRice.enabled = true;
-
-        if (imageRollCucumber != null)
-            imageRollCucumber.enabled = true;
+        SetImageVisible(imageRollCucumber, true);
     }
 
-    // MAKI: reemplazar las capas por el roll entero.
+
+    // MAKI CLASSIC: roll entero.
     public void ShowRollUncut()
     {
         ClearView();
 
-        if (imageRollUncut != null)
-            imageRollUncut.enabled = true;
+        SetImageVisible(imageRollUncut, true);
     }
 
-    // MAKI: reemplazar el roll entero por las piezas cortadas.
+
+    // MAKI CLASSIC: roll cortado.
     public void ShowRollCut()
     {
         ClearView();
 
-        if (imageRollCut != null)
-            imageRollCut.enabled = true;
+        SetImageVisible(imageRollCut, true);
+    }
+
+
+    // CALIFORNIA ROLL: colocar surimi.
+    public void ShowRollSurimi()
+    {
+        ShowRollRice();
+
+        SetImageVisible(imageRollSurimi, true);
+    }
+
+
+    // CALIFORNIA ROLL: colocar palta
+    // manteniendo el surimi visible.
+    public void ShowRollSurimiAndAvocado()
+    {
+        ShowRollSurimi();
+
+        SetImageVisible(imageRollAvocado, true);
+    }
+
+
+    // CALIFORNIA ROLL: roll entero.
+    public void ShowCaliforniaRollUncut()
+    {
+        ClearView();
+
+        SetImageVisible(
+            imageCaliforniaRollUncut,
+            true
+        );
+    }
+
+
+    // CALIFORNIA ROLL: roll cortado.
+    public void ShowCaliforniaRollCut()
+    {
+        ClearView();
+
+        SetImageVisible(
+            imageCaliforniaRollCut,
+            true
+        );
     }
 }

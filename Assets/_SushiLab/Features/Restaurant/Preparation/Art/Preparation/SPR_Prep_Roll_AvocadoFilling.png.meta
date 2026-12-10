@@ -1,0 +1,260 @@
+fileFormatVersion: 2
+guid: 2b40489e9c75018419c005ef2b2627c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7509179189931320964
+    second: SPR_Prep_Roll_AvocadoFilling_0
+  - first:
+      213: 1627718663403301578
+    second: SPR_Prep_Roll_AvocadoFilling_1
+  - first:
+      213: 3357005732714698132
+    second: SPR_Prep_Roll_AvocadoFilling_2
+  - first:
+      213: -4962904950928628092
+    second: SPR_Prep_Roll_AvocadoFilling_3
+  - first:
+      213: 8131515233053445162
+    second: SPR_Prep_Roll_AvocadoFilling_4
+  - first:
+      213: 4665239690744967976
+    second: SPR_Prep_Roll_AvocadoFilling_5
+  - first:
+      213: 7866786271165546324
+    second: SPR_Prep_Roll_AvocadoFilling_6
+  - first:
+      213: -485833469831101491
+    second: SPR_Prep_Roll_AvocadoFilling_7
+  - first:
+      213: 2169922713678824989
+    second: SPR_Prep_Roll_AvocadoFilling_8
+  - first:
+      213: 8884670043522110862
+    second: SPR_Prep_Roll_AvocadoFilling_9
+  - first:
+      213: -5406005761147906737
+    second: SPR_Prep_Roll_AvocadoFilling_10
+  - first:
+      213: 2189871753087481860
+    second: SPR_Prep_Roll_AvocadoFilling_11
+  - first:
+      213: 906022972315488269
+    second: SPR_Prep_Roll_AvocadoFilling_12
+  - first:
+      213: 7763721686685206077
+    second: SPR_Prep_Roll_AvocadoFilling_13
+  - first:
+      213: -8074312790235919163
+    second: SPR_Prep_Roll_AvocadoFilling_14
+  - first:
+      213: 4708785462971795667
+    second: SPR_Prep_Roll_AvocadoFilling_15
+  - first:
+      213: -6753353866889114705
+    second: SPR_Prep_Roll_AvocadoFilling_16
+  - first:
+      213: -4536517110837007341
+    second: SPR_Prep_Roll_AvocadoFilling_17
+  - first:
+      213: -3856655583414832665
+    second: SPR_Prep_Roll_AvocadoFilling_18
+  - first:
+      213: -7104586652855889220
+    second: SPR_Prep_Roll_AvocadoFilling_19
+  - first:
+      213: -5960638938569068145
+    second: SPR_Prep_Roll_AvocadoFilling_20
+  - first:
+      213: 2536003863781286730
+    second: SPR_Prep_Roll_AvocadoFilling_21
+  - first:
+      213: -720151669072709853
+    second: SPR_Prep_Roll_AvocadoFilling_22
+  - first:
+      213: 4655755724680103290
+    second: SPR_Prep_Roll_AvocadoFilling_23
+  - first:
+      213: -5916647807969922265
+    second: SPR_Prep_Roll_AvocadoFilling_24
+  - first:
+      213: -425174767148001776
+    second: SPR_Prep_Roll_AvocadoFilling_25
+  - first:
+      213: 3847102253139167035
+    second: SPR_Prep_Roll_AvocadoFilling_26
+  - first:
+      213: -9032316232493148508
+    second: SPR_Prep_Roll_AvocadoFilling_27
+  - first:
+      213: -5109481557355814260
+    second: SPR_Prep_Roll_AvocadoFilling_28
+  - first:
+      213: -6913324881470997790
+    second: SPR_Prep_Roll_AvocadoFilling_29
+  - first:
+      213: 3878235409206562340
+    second: SPR_Prep_Roll_AvocadoFilling_30
+  - first:
+      213: -6825781834227695753
+    second: SPR_Prep_Roll_AvocadoFilling_31
+  - first:
+      213: -973642869129731990
+    second: SPR_Prep_Roll_AvocadoFilling_32
+  - first:
+      213: 4276722326393287953
+    second: SPR_Prep_Roll_AvocadoFilling_33
+  - first:
+      213: -3688418231342215762
+    second: SPR_Prep_Roll_AvocadoFilling_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Prep_Roll_AvocadoFilling_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 230
+        width: 2056
+        height: 267
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c795365ef490ac790800000000000000
+      internalID: -7509179189931320964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 89772067649eea44494be89da3af61b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":2172.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      SPR_Prep_Roll_AvocadoFilling_0: -7509179189931320964
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -17,6 +17,10 @@ public class PrepStation : MonoBehaviour
     [SerializeField] private bool manualTestMode = false;
     [SerializeField] private RecipeData testRecipe;
 
+    [Header("Progresion de cocina")]
+    [SerializeField]
+    private IngredientShelfController ingredientShelfController;
+
     [Header("Elementos visuales")]
     [SerializeField] private PreparedDishView dishView;
     [SerializeField] private TMP_Text preparationStatus;
@@ -336,83 +340,162 @@ public class PrepStation : MonoBehaviour
     }
 
     // Decide que imagen mostrar segun lo preparado.
+
     private void UpdatePreparationView()
     {
         if (dishView == null || possibleRecipes.Count == 0)
             return;
 
-        // Utilizamos la familia de las recetas compatibles.
-        SushiFamily family = possibleRecipes[0].recipeFamily;
+        RecipeData activeRecipe =
+            completedRecipe ?? possibleRecipes[0];
 
+        SushiFamily family = activeRecipe.recipeFamily;
 
+        // NIGIRI
         if (family == SushiFamily.Nigiri)
         {
             if (completedRecipe != null)
             {
-                // Mostrar el nigiri terminado.
                 dishView.ShowFinal(completedRecipe);
             }
             else if (
                 currentStep == 2 &&
-                possibleRecipes[0].id == "unagi_nigiri")
+                activeRecipe.id == "unagi_nigiri")
             {
-                // Anguila colocada, pero aun sin salsa.
                 dishView.ShowUnagiNoSauce();
             }
             else
             {
-                // Mostrar solamente el arroz.
                 dishView.ShowRice();
             }
         }
 
+        // ROLLS
         else if (family == SushiFamily.Roll)
         {
-            // Estados visuales del Maki Classic.
+            // Estados iniciales compartidos.
             if (currentStep == 1)
+            {
                 dishView.ShowRollNori();
+                return;
+            }
 
-            else if (currentStep == 2)
+            if (currentStep == 2)
+            {
                 dishView.ShowRollRice();
+                return;
+            }
 
-            else if (currentStep == 3)
-                dishView.ShowRollCucumber();
+            // CALIFORNIA ROLL
+            if (activeRecipe.id == "california_roll")
+            {
+                switch (currentStep)
+                {
+                    case 3:
+                        dishView.ShowRollSurimi();
+                        break;
 
-            else if (currentStep == 4)
-                dishView.ShowRollUncut();
+                    case 4:
+                        dishView.ShowRollSurimiAndAvocado();
+                        break;
 
-            else if (currentStep == 5)
-                dishView.ShowRollCut();
+                    case 5:
+                        dishView.ShowCaliforniaRollUncut();
+                        break;
+
+                    case 6:
+                        dishView.ShowCaliforniaRollCut();
+                        break;
+                }
+            }
+
+            // MAKI CLASSIC
+            else
+            {
+                switch (currentStep)
+                {
+                    case 3:
+                        dishView.ShowRollCucumber();
+                        break;
+
+                    case 4:
+                        dishView.ShowRollUncut();
+                        break;
+
+                    case 5:
+                        dishView.ShowRollCut();
+                        break;
+                }
+            }
         }
     }
 
+
     // Mensajes segun el progreso de la receta.
+
     private void UpdateProgressMessage()
     {
         if (possibleRecipes.Count == 0)
             return;
 
-        SushiFamily family = possibleRecipes[0].recipeFamily;
+        List<string> nextActions = new List<string>();
 
-        if (family == SushiFamily.Nigiri)
+        foreach (RecipeData recipe in possibleRecipes)
         {
-            SetStatus("Arroz colocado. Agrega el pescado.");
+            if (recipe == null ||
+                recipe.orderedSteps == null ||
+                currentStep >= recipe.orderedSteps.Count)
+                continue;
+
+            RecipeStep nextStep =
+                recipe.orderedSteps[currentStep];
+
+            if (nextStep == null)
+                continue;
+
+            string actionText = "";
+
+            switch (nextStep.stepType)
+            {
+                case RecipeStepType.AddIngredient:
+
+                    if (nextStep.ingredient != null)
+                    {
+                        actionText =
+                            "Agrega " +
+                            nextStep.ingredient.displayName;
+                    }
+
+                    break;
+
+                case RecipeStepType.Roll:
+                    actionText = "Presiona Enrollar";
+                    break;
+
+                case RecipeStepType.Cut:
+                    actionText = "Presiona Cortar";
+                    break;
+
+                case RecipeStepType.FormCone:
+                    actionText = "Forma el cono";
+                    break;
+            }
+
+            if (!string.IsNullOrEmpty(actionText) &&
+                !nextActions.Contains(actionText))
+            {
+                nextActions.Add(actionText);
+            }
         }
-        else if (family == SushiFamily.Roll)
+
+        if (nextActions.Count > 0)
         {
-            if (currentStep == 1)
-                SetStatus("Nori colocado. Agrega arroz.");
-
-            else if (currentStep == 2)
-                SetStatus("Arroz extendido. Agrega pepino.");
-
-            else if (currentStep == 3)
-                SetStatus("Relleno listo. Presiona Enrollar.");
-
-            else if (currentStep == 4)
-                SetStatus("Roll listo. Presiona Cortar.");
+            SetStatus(
+                string.Join(" o ", nextActions) + "."
+            );
         }
     }
+
 
     // Mostrar el resultado cuando se reconoce una receta.
     private void FinishPreparation()
@@ -477,40 +560,24 @@ public class PrepStation : MonoBehaviour
             platedRecipe.displayName + " emplatado."
         );
     }
+    private int GetEffectiveDay()
+    {
+        if (ingredientShelfController != null)
+            return ingredientShelfController.EffectiveDay;
+
+        if (DayFlowManager.Instance != null)
+            return DayFlowManager.Instance.CurrentDay;
+
+        return 1;
+    }
+
+    private bool IsRecipeUnlocked(RecipeData recipe)
+    {
+        return recipe != null &&
+               GetEffectiveDay() >= recipe.unlockDay;
+    }
 
     // Reiniciar solamente la mesa de preparacion.
-    public void ResetPreparation()
-    {
-        currentStep = 0;
-        hasError = false;
-        completedRecipe = null;
-
-        // Recuperar las recetas posibles.
-        possibleRecipes = new List<RecipeData>();
-
-        if (manualTestMode && testRecipe != null)
-        {
-            possibleRecipes.Add(testRecipe);
-        }
-        else
-        {
-            foreach (RecipeData recipe in availableRecipes)
-            {
-                if (recipe != null)
-                    possibleRecipes.Add(recipe);
-            }
-        }
-
-        if (dishView != null)
-            dishView.ClearView();
-
-        if (possibleRecipes.Count == 0)
-            SetStatus("No hay recetas disponibles.");
-        else
-            SetStatus("Arrastra un ingrediente para comenzar.");
-
-        UpdateLowStockAlert();
-    }
 
     // Conservamos este metodo para los botones
     // del selector antiguo, utilizados en pruebas.
@@ -535,6 +602,38 @@ public class PrepStation : MonoBehaviour
         ResetPreparation();
 
         SetStatus("Receta de prueba: " + recipe.displayName);
+    }
+
+    public void ResetPreparation()
+    {
+        currentStep = 0;
+        hasError = false;
+        completedRecipe = null;
+
+        possibleRecipes = new List<RecipeData>();
+
+        if (manualTestMode && testRecipe != null)
+        {
+            possibleRecipes.Add(testRecipe);
+        }
+        else
+        {
+            foreach (RecipeData recipe in availableRecipes)
+            {
+                if (IsRecipeUnlocked(recipe))
+                    possibleRecipes.Add(recipe);
+            }
+        }
+
+        if (dishView != null)
+            dishView.ClearView();
+
+        if (possibleRecipes.Count == 0)
+            SetStatus("No hay recetas disponibles.");
+        else
+            SetStatus("Arrastra un ingrediente para comenzar.");
+
+        UpdateLowStockAlert();
     }
 
     private void SetStatus(string message)
@@ -566,6 +665,9 @@ public class PrepStation : MonoBehaviour
             {
                 foreach (RecipeData recipe in availableRecipes)
                 {
+                    if (!IsRecipeUnlocked(recipe))
+                        continue;
+
                     if (HasLowIngredientStock(recipe, inventory))
                     {
                         showAlert = true;
