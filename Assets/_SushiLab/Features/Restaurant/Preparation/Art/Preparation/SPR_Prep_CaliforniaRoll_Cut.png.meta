@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: 240c72bf2f19d0c48945c3e0b84800e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7579950649648754573
+    second: SPR_Prep_CaliforniaRoll_Cut_0
+  - first:
+      213: -2546739388529870285
+    second: SPR_Prep_CaliforniaRoll_Cut_1
+  - first:
+      213: 8422597603929919416
+    second: SPR_Prep_CaliforniaRoll_Cut_2
+  - first:
+      213: -4001224666735795584
+    second: SPR_Prep_CaliforniaRoll_Cut_3
+  - first:
+      213: -6036883519648291189
+    second: SPR_Prep_CaliforniaRoll_Cut_4
+  - first:
+      213: -4516360050309476424
+    second: SPR_Prep_CaliforniaRoll_Cut_5
+  - first:
+      213: -7165131528497217844
+    second: SPR_Prep_CaliforniaRoll_Cut_6
+  - first:
+      213: 6355138027132022390
+    second: SPR_Prep_CaliforniaRoll_Cut_7
+  - first:
+      213: 7626572767514766291
+    second: SPR_Prep_CaliforniaRoll_Cut_8
+  - first:
+      213: -8298315541554456662
+    second: SPR_Prep_CaliforniaRoll_Cut_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 0
+        width: 1824
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f2e4f94f4613960800000000000000
+      internalID: 7579950649648754573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_1
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 675
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a7e23f40a28acd0800000000000000
+      internalID: -2546739388529870285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_2
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 675
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf8c4c55e313e470800000000000000
+      internalID: 8422597603929919416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 439
+        width: 76
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082aea07d5bc878c0800000000000000
+      internalID: -4001224666735795584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_4
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 417
+        width: 112
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8624f47c6ea83ca0800000000000000
+      internalID: -6036883519648291189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 101
+        width: 116
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bfc983867aa251c0800000000000000
+      internalID: -4516360050309476424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_6
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 344
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cceb8fa56d6509c90800000000000000
+      internalID: -7165131528497217844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_7
+      rect:
+        serializedVersion: 2
+        x: 2091
+        y: 230
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ee7cd5d5cf13850800000000000000
+      internalID: 6355138027132022390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_8
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 15
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dba265568707d960800000000000000
+      internalID: 7626572767514766291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Prep_CaliforniaRoll_Cut_9
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa71b873bf576dc80800000000000000
+      internalID: -8298315541554456662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_Prep_CaliforniaRoll_Cut_0: 7579950649648754573
+      SPR_Prep_CaliforniaRoll_Cut_1: -2546739388529870285
+      SPR_Prep_CaliforniaRoll_Cut_2: 8422597603929919416
+      SPR_Prep_CaliforniaRoll_Cut_3: -4001224666735795584
+      SPR_Prep_CaliforniaRoll_Cut_4: -6036883519648291189
+      SPR_Prep_CaliforniaRoll_Cut_5: -4516360050309476424
+      SPR_Prep_CaliforniaRoll_Cut_6: -7165131528497217844
+      SPR_Prep_CaliforniaRoll_Cut_7: 6355138027132022390
+      SPR_Prep_CaliforniaRoll_Cut_8: 7626572767514766291
+      SPR_Prep_CaliforniaRoll_Cut_9: -8298315541554456662
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,37 +1,67 @@
 fileFormatVersion: 2
-guid: ba24c69d9b3ce0649a65b5ecfd3712ab
+guid: 3acd508ddb83ca0469e0f05b41a30160
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1062925529747878690
-    second: SPR_Prep_CaliforniaRoll_FinalCut_0
+      213: 3266487712174869495
+    second: SPR_Prep_Roll_TamagoTopping_0
   - first:
-      213: -8100934537456856174
-    second: SPR_Prep_CaliforniaRoll_FinalCut_1
+      213: -656031691585418215
+    second: SPR_Prep_Roll_TamagoTopping_1
   - first:
-      213: -5059737137979245104
-    second: SPR_Prep_CaliforniaRoll_FinalCut_2
+      213: -7677074890137423054
+    second: SPR_Prep_Roll_TamagoTopping_2
   - first:
-      213: 5450509823394034377
-    second: SPR_Prep_CaliforniaRoll_FinalCut_3
+      213: 5529672496675839141
+    second: SPR_Prep_Roll_TamagoTopping_3
   - first:
-      213: -1642806914037211759
-    second: SPR_Prep_CaliforniaRoll_FinalCut_4
+      213: -6986327472501906952
+    second: SPR_Prep_Roll_TamagoTopping_4
   - first:
-      213: 7183371622863611015
-    second: SPR_Prep_CaliforniaRoll_FinalCut_5
+      213: -9083864427282950590
+    second: SPR_Prep_Roll_TamagoTopping_5
   - first:
-      213: 3884235557801919
-    second: SPR_Prep_CaliforniaRoll_FinalCut_6
+      213: 4815301095335014407
+    second: SPR_Prep_Roll_TamagoTopping_6
   - first:
-      213: -6167069533439531280
-    second: SPR_Prep_CaliforniaRoll_FinalCut_7
+      213: 2314722088004345710
+    second: SPR_Prep_Roll_TamagoTopping_7
   - first:
-      213: -2632745584770068946
-    second: SPR_Prep_CaliforniaRoll_FinalCut_8
+      213: -737104664584282522
+    second: SPR_Prep_Roll_TamagoTopping_8
   - first:
-      213: 1516066559227941632
-    second: SPR_Prep_CaliforniaRoll_FinalCut_9
+      213: 5311788733893537541
+    second: SPR_Prep_Roll_TamagoTopping_9
+  - first:
+      213: -8019605302694190326
+    second: SPR_Prep_Roll_TamagoTopping_10
+  - first:
+      213: -1799248306744598535
+    second: SPR_Prep_Roll_TamagoTopping_11
+  - first:
+      213: 1207104972328820464
+    second: SPR_Prep_Roll_TamagoTopping_12
+  - first:
+      213: -1946958901045003126
+    second: SPR_Prep_Roll_TamagoTopping_13
+  - first:
+      213: -6832016099354333481
+    second: SPR_Prep_Roll_TamagoTopping_14
+  - first:
+      213: -6567750781627637774
+    second: SPR_Prep_Roll_TamagoTopping_15
+  - first:
+      213: 2745702879035513168
+    second: SPR_Prep_Roll_TamagoTopping_16
+  - first:
+      213: 1038943855053798137
+    second: SPR_Prep_Roll_TamagoTopping_17
+  - first:
+      213: 7032573761764379464
+    second: SPR_Prep_Roll_TamagoTopping_18
+  - first:
+      213: 4534411709000000744
+    second: SPR_Prep_Roll_TamagoTopping_19
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,13 +170,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SPR_Prep_CaliforniaRoll_FinalCut_0
+      name: SPR_Prep_Roll_TamagoTopping_0
       rect:
         serializedVersion: 2
-        x: 201
-        y: 46
-        width: 1770
-        height: 589
+        x: 213
+        y: 63
+        width: 1366
+        height: 719
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,8 +185,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: edc0fa0ccdabf31f0800000000000000
-      internalID: -1062925529747878690
+      spriteID: 7fb8c538445e45d20800000000000000
+      internalID: 3266487712174869495
       vertices: []
       indices: 
       edges: []
@@ -165,7 +195,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5d762829ea737434d98c76403157fe21
+    spriteID: 968a342413bdcdb4c821c845556978a9
     internalID: 0
     vertices: []
     indices: 
@@ -175,9 +205,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":2172.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1817.0,"y":866.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      SPR_Prep_CaliforniaRoll_FinalCut_0: -1062925529747878690
+      SPR_Prep_Roll_TamagoTopping_0: 3266487712174869495
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

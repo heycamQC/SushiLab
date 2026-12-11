@@ -478,6 +478,8 @@ public class PrepStation : MonoBehaviour
         // ROLLS
         else if (family == SushiFamily.Roll)
         {
+
+
             // Estados iniciales compartidos.
             if (currentStep == 1)
             {
@@ -490,6 +492,52 @@ public class PrepStation : MonoBehaviour
                 dishView.ShowRollRice();
                 return;
             }
+
+            // FUTOMAKI ESPECIAL
+            bool isFutomaki =
+                possibleRecipes.Count == 1 &&
+                possibleRecipes[0].id == "futomaki_especial";
+
+            if (isFutomaki)
+            {
+                switch (currentStep)
+                {
+                    case 1:
+                        dishView.ShowRollNori();
+                        break;
+
+                    case 2:
+                        dishView.ShowRollRice();
+                        break;
+
+                    case 3:
+                        dishView.ShowFutomakiSalmon();
+                        break;
+
+                    case 4:
+                        dishView.ShowFutomakiTuna();
+                        break;
+
+                    case 5:
+                        dishView.ShowFutomakiTamago();
+                        break;
+
+                    case 6:
+                        dishView.ShowFutomakiAvocado();
+                        break;
+
+                    case 7:
+                        dishView.ShowFutomakiUncut();
+                        break;
+
+                    case 8:
+                        dishView.ShowFutomakiCut();
+                        break;
+                }
+
+                return;
+            }
+
 
             // CALIFORNIA ROLL
             if (activeRecipe.id == "california_roll")

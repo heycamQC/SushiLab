@@ -30,7 +30,13 @@ public class PreparedDishView : MonoBehaviour
     [SerializeField] private Image imageTemakiSalmon;
     [SerializeField] private Image imageTemakiAvocado;
     [SerializeField] private Image imageTemakiFormed;
-
+    [Header("Futomaki Especial")]
+    [SerializeField] private Image imageFutomakiSalmon;
+    [SerializeField] private Image imageFutomakiTuna;
+    [SerializeField] private Image imageFutomakiTamago;
+    [SerializeField] private Image imageFutomakiAvocado;
+    [SerializeField] private Image imageFutomakiUncut;
+    [SerializeField] private Image imageFutomakiCut;
 
     // Metodo auxiliar para mostrar u ocultar una imagen.
     private void SetImageVisible(Image image, bool visible)
@@ -62,6 +68,13 @@ public class PreparedDishView : MonoBehaviour
         SetImageVisible(imageTemakiSalmon, false);
         SetImageVisible(imageTemakiAvocado, false);
         SetImageVisible(imageTemakiFormed, false);
+
+        SetImageVisible(imageFutomakiSalmon, false);
+        SetImageVisible(imageFutomakiTuna, false);
+        SetImageVisible(imageFutomakiTamago, false);
+        SetImageVisible(imageFutomakiAvocado, false);
+        SetImageVisible(imageFutomakiUncut, false);
+        SetImageVisible(imageFutomakiCut, false);
     }
 
 
@@ -229,5 +242,59 @@ public class PreparedDishView : MonoBehaviour
 
         SetImageVisible(imageTemakiFormed, true);
     }
+
+
+    // ========================================
+    // FUTOMAKI ESPECIAL
+    // ========================================
+
+    // Agregar salmon.
+    public void ShowFutomakiSalmon()
+    {
+        ShowRollRice();
+
+        SetImageVisible(imageFutomakiSalmon, true);
+    }
+
+    // Agregar atun rojo.
+    public void ShowFutomakiTuna()
+    {
+        ShowFutomakiSalmon();
+
+        SetImageVisible(imageFutomakiTuna, true);
+    }
+
+    // Agregar tamago.
+    public void ShowFutomakiTamago()
+    {
+        ShowFutomakiTuna();
+
+        SetImageVisible(imageFutomakiTamago, true);
+    }
+
+    // Agregar palta.
+    public void ShowFutomakiAvocado()
+    {
+        ShowFutomakiTamago();
+
+        SetImageVisible(imageFutomakiAvocado, true);
+    }
+
+    // Mostrar Futomaki enrollado.
+    public void ShowFutomakiUncut()
+    {
+        ClearView();
+
+        SetImageVisible(imageFutomakiUncut, true);
+    }
+
+    // Mostrar Futomaki cortado.
+    public void ShowFutomakiCut()
+    {
+        ClearView();
+
+        SetImageVisible(imageFutomakiCut, true);
+    }
+
 
 }
