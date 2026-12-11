@@ -25,6 +25,11 @@ public class PreparedDishView : MonoBehaviour
     [Header("California Roll")]
     [SerializeField] private Image imageCaliforniaRollUncut;
     [SerializeField] private Image imageCaliforniaRollCut;
+    [Header("Salmon Temaki")]
+    [SerializeField] private Image imageTemakiRice;
+    [SerializeField] private Image imageTemakiSalmon;
+    [SerializeField] private Image imageTemakiAvocado;
+    [SerializeField] private Image imageTemakiFormed;
 
 
     // Metodo auxiliar para mostrar u ocultar una imagen.
@@ -52,6 +57,11 @@ public class PreparedDishView : MonoBehaviour
 
         SetImageVisible(imageCaliforniaRollUncut, false);
         SetImageVisible(imageCaliforniaRollCut, false);
+
+        SetImageVisible(imageTemakiRice, false);
+        SetImageVisible(imageTemakiSalmon, false);
+        SetImageVisible(imageTemakiAvocado, false);
+        SetImageVisible(imageTemakiFormed, false);
     }
 
 
@@ -182,4 +192,42 @@ public class PreparedDishView : MonoBehaviour
             true
         );
     }
+
+
+    // TEMAKI: distribuir arroz en una mitad.
+    public void ShowTemakiRice()
+    {
+        ClearView();
+
+        SetImageVisible(imageRollNori, true);
+        SetImageVisible(imageTemakiRice, true);
+    }
+
+
+    // TEMAKI: agregar salmon.
+    public void ShowTemakiSalmon()
+    {
+        ShowTemakiRice();
+
+        SetImageVisible(imageTemakiSalmon, true);
+    }
+
+
+    // TEMAKI: agregar palta.
+    public void ShowTemakiSalmonAndAvocado()
+    {
+        ShowTemakiSalmon();
+
+        SetImageVisible(imageTemakiAvocado, true);
+    }
+
+
+    // TEMAKI: mostrar el cono terminado.
+    public void ShowTemakiFormed()
+    {
+        ClearView();
+
+        SetImageVisible(imageTemakiFormed, true);
+    }
+
 }

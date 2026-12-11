@@ -13,6 +13,11 @@ public class PrepStation : MonoBehaviour
     private List<RecipeData> availableRecipes =
         new List<RecipeData>();
 
+    [Header("Recursos de desarrollo")]
+    [Tooltip("Permite probar recetas sin gastar dinero ni stock. Solo en Unity Editor.")]
+    [SerializeField]
+    private bool debugUnlimitedResources = false;
+
     [Header("Modo de prueba manual (opcional)")]
     [SerializeField] private bool manualTestMode = false;
     [SerializeField] private RecipeData testRecipe;
@@ -37,6 +42,10 @@ public class PrepStation : MonoBehaviour
     [Header("Tienda")]
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private Button openShopButton;
+
+    [Header("Acciones de preparacion")]
+    [SerializeField] private GameObject rollButton;
+    [SerializeField] private GameObject formConeButton;
 
     private int currentStep;
     private bool hasError;
@@ -108,6 +117,13 @@ public class PrepStation : MonoBehaviour
     // Recibe el ingrediente que soltamos sobre la mesa.
     public void TryAddIngredient(IngredientData ingredient)
     {
+        TryAddIngredient(ingredient, false);
+    }
+
+    public void TryAddIngredient(
+        IngredientData ingredient,
+        bool preferTemaki)
+    {
         if (ingredient == null)
             return;
 
@@ -128,6 +144,18 @@ public class PrepStation : MonoBehaviour
             SetStatus("No hay recetas disponibles.");
             return;
         }
+        #if UNITY_EDITOR
+                if (debugUnlimitedResources)
+                {
+                    TryAdvance(
+                        RecipeStepType.AddIngredient,
+                        ingredient,
+                        preferTemaki
+                    );
+
+                    return;
+                }
+        #endif
 
         InventoryManager inventory = InventoryManager.Instance;
 
@@ -185,7 +213,11 @@ public class PrepStation : MonoBehaviour
             return;
         }
 
-        TryAdvance(RecipeStepType.AddIngredient, ingredient);
+        TryAdvance(
+                        RecipeStepType.AddIngredient,
+                        ingredient,
+                        preferTemaki
+                    );
     }
 
     public void OpenShopPanel()
@@ -210,6 +242,11 @@ public class PrepStation : MonoBehaviour
     {
         TryAdvance(RecipeStepType.Roll, null);
     }
+    // Boton Formar cono.
+    public void TryFormCone()
+    {
+        TryAdvance(RecipeStepType.FormCone, null);
+    }
 
     // Boton Cortar.
     public void TryCut()
@@ -221,7 +258,8 @@ public class PrepStation : MonoBehaviour
     // con alguna de las recetas que siguen siendo posibles.
     private void TryAdvance(
         RecipeStepType action,
-        IngredientData ingredient)
+        IngredientData ingredient,
+        bool preferTemaki = false)
     {
         // No permitir cocinar despues de entregar el pedido.
         if (waitingTray != null && waitingTray.IsClosed)
@@ -260,6 +298,43 @@ public class PrepStation : MonoBehaviour
 
             matchingRecipes.Add(recipe);
         }
+
+
+        // Diferenciar Temaki y Rolls al colocar el arroz.
+        if (action == RecipeStepType.AddIngredient &&
+            ingredient != null &&
+            ingredient.id == "rice_shari" &&
+            currentStep == 1)
+        {
+            bool hasTemaki = matchingRecipes.Exists(
+                recipe => recipe.recipeFamily == SushiFamily.Temaki
+            );
+
+            bool hasRoll = matchingRecipes.Exists(
+                recipe => recipe.recipeFamily == SushiFamily.Roll
+            );
+
+            // Solo elegir una familia cuando ambas
+            // estan disponibles como candidatas.
+            if (hasTemaki && hasRoll)
+            {
+                if (preferTemaki)
+                {
+                    matchingRecipes.RemoveAll(
+                        recipe =>
+                            recipe.recipeFamily != SushiFamily.Temaki
+                    );
+                }
+                else
+                {
+                    matchingRecipes.RemoveAll(
+                        recipe =>
+                            recipe.recipeFamily == SushiFamily.Temaki
+                    );
+                }
+            }
+        }
+
 
 
         // Ninguna receta coincide con esta accion.
@@ -327,6 +402,7 @@ public class PrepStation : MonoBehaviour
 
         // Actualizar la representacion visual.
         UpdatePreparationView();
+        UpdateFormConeButton();
 
         // Mostrar el estado de la preparacion.
         if (completedRecipe != null)
@@ -369,6 +445,35 @@ public class PrepStation : MonoBehaviour
                 dishView.ShowRice();
             }
         }
+
+
+        // TEMAKI
+        else if (family == SushiFamily.Temaki)
+        {
+            switch (currentStep)
+            {
+                case 1:
+                    dishView.ShowRollNori();
+                    break;
+
+                case 2:
+                    dishView.ShowTemakiRice();
+                    break;
+
+                case 3:
+                    dishView.ShowTemakiSalmon();
+                    break;
+
+                case 4:
+                    dishView.ShowTemakiSalmonAndAvocado();
+                    break;
+
+                case 5:
+                    dishView.ShowTemakiFormed();
+                    break;
+            }
+        }
+
 
         // ROLLS
         else if (family == SushiFamily.Roll)
@@ -437,6 +542,31 @@ public class PrepStation : MonoBehaviour
     {
         if (possibleRecipes.Count == 0)
             return;
+
+        // Explicar las dos formas de distribuir el arroz.
+        if (currentStep == 1)
+        {
+            bool hasTemaki = possibleRecipes.Exists(
+                recipe => recipe != null &&
+                recipe.recipeFamily == SushiFamily.Temaki
+            );
+
+            bool hasRoll = possibleRecipes.Exists(
+                recipe => recipe != null &&
+                recipe.recipeFamily == SushiFamily.Roll
+            );
+
+            if (hasTemaki && hasRoll)
+            {
+                SetStatus(
+                    "Arroz a la izquierda: Temaki. " +
+                    "Al centro: Roll."
+                );
+
+                return;
+            }
+        }
+
 
         List<string> nextActions = new List<string>();
 
@@ -604,6 +734,43 @@ public class PrepStation : MonoBehaviour
         SetStatus("Receta de prueba: " + recipe.displayName);
     }
 
+    private void UpdateFormConeButton()
+    {
+        bool canFormCone = false;
+
+        if (completedRecipe == null &&
+            possibleRecipes != null &&
+            (waitingTray == null || !waitingTray.IsClosed))
+        {
+            foreach (RecipeData recipe in possibleRecipes)
+            {
+                if (recipe == null ||
+                    recipe.orderedSteps == null ||
+                    currentStep >= recipe.orderedSteps.Count)
+                    continue;
+
+                RecipeStep nextStep =
+                    recipe.orderedSteps[currentStep];
+
+                if (nextStep != null &&
+                    nextStep.stepType == RecipeStepType.FormCone)
+                {
+                    canFormCone = true;
+                    break;
+                }
+            }
+        }
+
+        if (formConeButton != null)
+            formConeButton.SetActive(canFormCone);
+
+        if (rollButton != null)
+            rollButton.SetActive(
+                !canFormCone || formConeButton == null
+            );
+    }
+
+
     public void ResetPreparation()
     {
         currentStep = 0;
@@ -634,6 +801,7 @@ public class PrepStation : MonoBehaviour
             SetStatus("Arrastra un ingrediente para comenzar.");
 
         UpdateLowStockAlert();
+        UpdateFormConeButton();
     }
 
     private void SetStatus(string message)

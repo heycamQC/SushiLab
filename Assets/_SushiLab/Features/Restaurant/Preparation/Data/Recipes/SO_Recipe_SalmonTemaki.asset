@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ea3377df6a9de4ea1f504a373d1599, type: 3}
+  m_Name: SO_Recipe_SalmonTemaki
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  id: salmon_temaki
+  displayName: Salmon Temaki
+  displaySprite: {fileID: 7183265463679038513, guid: 74cbfabcbfc13c3499abd54d037d1c51, type: 3}
+  recipeFamily: 2
+  unlockDay: 20
+  basePrice: 45
+  piecesPerPortion: 1
+  orderedSteps:
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: 5b6bbea102a2b034eb7ba6efe1f6ad8b, type: 2}
+    amount: 1
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: 00f8fa62b4914f54c800fc4d053cd4d5, type: 2}
+    amount: 1
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: 87d601a776a8c7649a31e4f1ee857c02, type: 2}
+    amount: 1
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: b4a22ca931f7c2b46a80ac8def5cd3e6, type: 2}
+    amount: 1
+  - stepType: 3
+    ingredient: {fileID: 0}
+    amount: 1
