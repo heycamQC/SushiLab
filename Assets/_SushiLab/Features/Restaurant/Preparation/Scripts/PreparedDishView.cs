@@ -37,7 +37,9 @@ public class PreparedDishView : MonoBehaviour
     [SerializeField] private Image imageFutomakiAvocado;
     [SerializeField] private Image imageFutomakiUncut;
     [SerializeField] private Image imageFutomakiCut;
-
+    [Header("Gunkan Ikura")]
+    [SerializeField] private Image imageGunkanNoriWrapped;
+    [SerializeField] private Image imageGunkanFinal;
     // Metodo auxiliar para mostrar u ocultar una imagen.
     private void SetImageVisible(Image image, bool visible)
     {
@@ -75,6 +77,9 @@ public class PreparedDishView : MonoBehaviour
         SetImageVisible(imageFutomakiAvocado, false);
         SetImageVisible(imageFutomakiUncut, false);
         SetImageVisible(imageFutomakiCut, false);
+
+        SetImageVisible(imageGunkanNoriWrapped, false);
+        SetImageVisible(imageGunkanFinal, false);
     }
 
 
@@ -296,5 +301,25 @@ public class PreparedDishView : MonoBehaviour
         SetImageVisible(imageFutomakiCut, true);
     }
 
+
+    // ========================================
+    // GUNKAN IKURA
+    // ========================================
+
+    // Mostrar arroz envuelto en nori.
+    public void ShowGunkanNoriWrapped()
+    {
+        ClearView();
+
+        SetImageVisible(imageGunkanNoriWrapped, true);
+    }
+
+    // Mostrar Gunkan terminado con Masago.
+    public void ShowGunkanFinal()
+    {
+        ClearView();
+
+        SetImageVisible(imageGunkanFinal, true);
+    }
 
 }

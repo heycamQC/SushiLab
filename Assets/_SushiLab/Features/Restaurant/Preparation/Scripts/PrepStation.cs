@@ -445,6 +445,24 @@ public class PrepStation : MonoBehaviour
                 dishView.ShowRice();
             }
         }
+        // GUNKAN IKURA
+        else if (family == SushiFamily.Gunkan)
+        {
+            switch (currentStep)
+            {
+                case 1:
+                    dishView.ShowRice();
+                    break;
+
+                case 2:
+                    dishView.ShowGunkanNoriWrapped();
+                    break;
+
+                case 3:
+                    dishView.ShowGunkanFinal();
+                    break;
+            }
+        }
 
 
         // TEMAKI
