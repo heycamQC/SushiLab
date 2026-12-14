@@ -293,6 +293,7 @@ public class TestOrderValidator : MonoBehaviour
             return false;
         }
 
+        
         int reward = 0;
 
         for (int i = 0; i < recipes.Length; i++)
@@ -302,6 +303,18 @@ public class TestOrderValidator : MonoBehaviour
 
             reward += recipes[i].basePrice * quantities[i];
         }
+        if (CustomerOrderSession.isVipOrder)
+        {
+            int vipBonus = Mathf.CeilToInt(reward * 0.5f);
+
+            reward += vipBonus;
+
+            Debug.Log(
+                "MICHI VIP: bono adicional de " +
+                vipBonus + " SushiDolares."
+            );
+        }
+
 
         if (reward > 0 &&
             !economy.AddSushiDollars(
