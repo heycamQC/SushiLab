@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
+
 public class MissingIngredientRow : MonoBehaviour
 {
     [SerializeField] private Image icon;
@@ -10,13 +12,16 @@ public class MissingIngredientRow : MonoBehaviour
 
     public void Setup(IngredientData ingredient, int stockPercent)
     {
+        if (ingredient == null)
+            return;
+
         if (nameText != null)
-            nameText.text = ingredient.id; // o ingredient.displayName si existe
+            nameText.text = ingredient.displayName;
 
         if (stockText != null)
             stockText.text = $"{stockPercent}%";
 
         if (icon != null)
-            icon.sprite = ingredient.sprite; // ajusta si el campo se llama distinto
+            icon.sprite = ingredient.sprite;
     }
 }

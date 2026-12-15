@@ -65,4 +65,19 @@ public class DayFlowManager : MonoBehaviour
         CalculateTargetOrders();
         OnDayChanged?.Invoke(currentDay);
     }
+
+
+    public void RestartCurrentDay()
+    {
+        CustomerOrderSession.ClearOrder();
+        CustomerOrderSession.ResetDailyCounters();
+
+        if (EconomyManager.Instance != null)
+            EconomyManager.Instance.ResetDailyStats();
+
+        CalculateTargetOrders();
+
+        Debug.Log("Jornada reiniciada. Día " + currentDay);
+    }
+
 }
