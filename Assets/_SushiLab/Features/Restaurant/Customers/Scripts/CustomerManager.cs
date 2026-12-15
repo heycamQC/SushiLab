@@ -434,24 +434,28 @@ public class CustomerManager : MonoBehaviour
 
     }
 
+
     void GenerateRandomOrder()
     {
         List<int> available = new List<int>();
 
         for (int i = 0; i < recipes.Length; i++)
         {
-            if (recipes[i] != null)
+            if (recipes[i] != null &&
+                currentDay >= recipes[i].unlockDay)
+            {
                 available.Add(i);
+            }
         }
 
         if (available.Count == 0)
             return;
 
-        
         int maxDistinct = Mathf.Min(
             isVipCustomer ? 3 : maxDistinctRecipes,
             isVipCustomer ? 6 : maxTotalPortions,
-            available.Count
+            available.Count,
+            orderSlots.Length
         );
 
         int minDistinct = isVipCustomer
@@ -459,16 +463,15 @@ public class CustomerManager : MonoBehaviour
             : 1;
 
         int distinct = Random.Range(
-            minDistinct, maxDistinct + 1
+            minDistinct,
+            maxDistinct + 1
         );
 
         List<int> chosen = new List<int>();
 
         for (int i = 0; i < distinct; i++)
         {
-            int pick = Random.Range(
-                0, available.Count
-            );
+            int pick = Random.Range(0, available.Count);
 
             chosen.Add(available[pick]);
             available.RemoveAt(pick);
@@ -476,7 +479,6 @@ public class CustomerManager : MonoBehaviour
 
         foreach (int index in chosen)
             currentOrderCounts[index] = 1;
-
 
         int maximum = Mathf.Min(
             isVipCustomer ? 6 : maxTotalPortions,
@@ -520,24 +522,42 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
+    
     void RefreshOrderUI()
     {
+        int slot = 0;
+
         for (int i = 0; i < orderSlots.Length; i++)
         {
-            bool shown =
-                i < currentOrderCounts.Length &&
-                currentOrderCounts[i] > 0;
-
             if (orderSlots[i] != null)
-                orderSlots[i].SetActive(shown);
+                orderSlots[i].SetActive(false);
+        }
 
-            if (shown &&
-                i < orderQtyTexts.Length &&
-                orderQtyTexts[i] != null)
+        for (int i = 0; i < currentOrderCounts.Length; i++)
+        {
+            if (currentOrderCounts[i] <= 0)
+                continue;
+
+            if (slot >= orderSlots.Length)
+                break;
+
+            if (orderSlots[slot] != null)
+                orderSlots[slot].SetActive(true);
+
+            if (slot < orderImages.Length &&
+                orderImages[slot] != null &&
+                i < recipeSprites.Length)
             {
-                orderQtyTexts[i].text =
+                orderImages[slot].sprite = recipeSprites[i];
+            }
+
+            if (slot < orderQtyTexts.Length &&
+                orderQtyTexts[slot] != null)
+            {
+                orderQtyTexts[slot].text =
                     "x" + currentOrderCounts[i];
             }
+            slot++;
         }
     }
 
@@ -578,7 +598,7 @@ public class CustomerManager : MonoBehaviour
         );
 
         currentBellTaps = 0;
-        distractedTimer = distractedDuration;
+        distractedTimer = requiredBellTaps;
 
         if (distractedPanel != null)
             distractedPanel.SetActive(true);
@@ -588,7 +608,7 @@ public class CustomerManager : MonoBehaviour
         Debug.Log(
             "GATO DISTRAIDO: necesitas " +
             requiredBellTaps + " toques en " +
-            distractedDuration + " segundos."
+            distractedTimer + " segundos."
         );
     }
 
@@ -644,11 +664,11 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    // EXITO
     void CompleteDistractedEvent()
     {
         isDistracted = false;
         doublePatienceSpeed = false;
+        CustomerOrderSession.distractedCompleted++;
 
         if (distractedPanel != null)
             distractedPanel.SetActive(false);
@@ -783,6 +803,7 @@ public class CustomerManager : MonoBehaviour
 
         if (success)
         {
+            CustomerOrderSession.blackoutsCompleted++;
             Debug.Log("¡Electricidad restaurada!");
         }
         else

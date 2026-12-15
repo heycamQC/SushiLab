@@ -18,12 +18,14 @@ public static class CustomerOrderSession
     public static bool orderDelivered = false;
     public static bool orderLost = false;
 
-    // NUEVO: identificar pedido VIP
     public static bool isVipOrder = false;
 
-    // Estadisticas del dia
     public static int customersServed = 0;
     public static int customersLost = 0;
+
+    public static int distractedCompleted = 0;
+    public static int vipCompleted = 0;
+    public static int blackoutsCompleted = 0;
 
     [RuntimeInitializeOnLoadMethod(
         RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -31,8 +33,14 @@ public static class CustomerOrderSession
     {
         customersServed = 0;
         customersLost = 0;
+
+        distractedCompleted = 0;
+        vipCompleted = 0;
+        blackoutsCompleted = 0;
+
         ClearOrder();
     }
+
 
     public static void SaveOrder(
         RecipeData[] orderRecipes,
@@ -104,6 +112,12 @@ public static class CustomerOrderSession
         {
             customersServed++;
 
+            if (isVipOrder)
+            {
+                vipCompleted++;
+                Debug.Log("Michi VIP atendido: " + vipCompleted);
+            }
+
             Debug.Log(
                 "Cliente atendido. Total del dia: " +
                 customersServed
@@ -126,7 +140,12 @@ public static class CustomerOrderSession
     {
         customersServed = 0;
         customersLost = 0;
+
+        distractedCompleted = 0;
+        vipCompleted = 0;
+        blackoutsCompleted = 0;
     }
+
 
     public static void ClearOrder()
     {

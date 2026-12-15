@@ -18,6 +18,9 @@ public class DaySummaryUI : MonoBehaviour
     [SerializeField] private TMP_Text textoAtendidos;
     [SerializeField] private TMP_Text textoPerdidos;
 
+    [Header("Resumen de Eventos")]
+    [SerializeField] private TMP_Text textoEventos;
+
     private void Start()
     {
         if (panelResumen != null)
@@ -76,7 +79,6 @@ public class DaySummaryUI : MonoBehaviour
 
         panelResumen.SetActive(true);
 
-        // Estadisticas de los clientes del dia
         if (textoAtendidos != null)
         {
             textoAtendidos.text =
@@ -95,7 +97,27 @@ public class DaySummaryUI : MonoBehaviour
                 CustomerOrderSession.customersLost;
         }
 
-        // Economia original de Valentina
+        if (textoEventos != null)
+        {
+            int gatos = CustomerOrderSession.distractedCompleted;
+            int vip = CustomerOrderSession.vipCompleted;
+            int apagones = CustomerOrderSession.blackoutsCompleted;
+
+            if (CustomerOrderSession.hasOrder &&
+                CustomerOrderSession.orderDelivered &&
+                CustomerOrderSession.isVipOrder)
+            {
+                vip++;
+            }
+
+            textoEventos.text =
+                "EVENTOS ESPECIALES\n" +
+                "Gato distraido: " + gatos +
+                "     Michi VIP: " + vip +
+                "     Apagon: " + apagones;
+        }
+
+
         if (EconomyManager.Instance == null)
         {
             Debug.LogError(

@@ -129,50 +129,60 @@ public class KitchenOrderUI : MonoBehaviour
         }
     }
 
+
     void ShowOrder()
     {
+        for (int i = 0; i < orderSlots.Length; i++)
+        {
+            if (orderSlots[i] != null)
+                orderSlots[i].SetActive(false);
+        }
+
         if (!CustomerOrderSession.hasOrder)
         {
             Debug.Log("No hay un pedido activo.");
-
-            foreach (GameObject slot in orderSlots)
-            {
-                if (slot != null)
-                    slot.SetActive(false);
-            }
-
             return;
         }
 
         int[] quantities = CustomerOrderSession.quantities;
+        RecipeData[] recipes = CustomerOrderSession.recipes;
 
-        for (int i = 0; i < orderSlots.Length; i++)
+        if (quantities == null || recipes == null)
+            return;
+
+        int slot = 0;
+
+        for (int i = 0; i < quantities.Length; i++)
         {
-            bool requested =
-                i < quantities.Length &&
-                quantities[i] > 0;
-
-            if (orderSlots[i] != null)
-                orderSlots[i].SetActive(requested);
-
-            if (!requested)
+            if (quantities[i] <= 0)
                 continue;
 
-            if (i < orderQtyTexts.Length &&
-                orderQtyTexts[i] != null)
+            if (slot >= orderSlots.Length)
+                break;
+
+            if (orderSlots[slot] != null)
+                orderSlots[slot].SetActive(true);
+
+            if (slot < orderQtyTexts.Length &&
+                orderQtyTexts[slot] != null)
             {
-                orderQtyTexts[i].text =
+                orderQtyTexts[slot].text =
                     "x" + quantities[i];
             }
 
-            if (i < recipeSprites.Length &&
-                recipeSprites[i] != null &&
-                i < orderImages.Length &&
-                orderImages[i] != null)
+            if (slot < orderImages.Length &&
+                orderImages[slot] != null &&
+                i < recipes.Length &&
+                recipes[i] != null)
             {
-                orderImages[i].sprite = recipeSprites[i];
-                orderImages[i].preserveAspect = true;
+                orderImages[slot].sprite =
+                    recipes[i].displaySprite;
+
+                orderImages[slot].preserveAspect = true;
             }
+
+            slot++;
         }
     }
+
 }
