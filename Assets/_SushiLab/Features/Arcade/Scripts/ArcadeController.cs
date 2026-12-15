@@ -105,10 +105,19 @@ public class ArcadeController : MonoBehaviour
     // ==========================================
     // NAVEGACIÓN
     // ==========================================
-    public void IrAlMainMenu() 
-    { 
-        SceneManager.LoadScene("SC_MainMenu"); 
-    } 
+
+    public void IrAlMainMenu()
+    {
+        if (TabletNavigation.ReturnToTablet)
+        {
+            SceneManager.LoadScene("SC_Restaurant");
+        }
+        else
+        {
+            SceneManager.LoadScene("SC_MainMenu");
+        }
+    }
+
     public void IrATictacToe() { SceneManager.LoadScene("MG_TicTacToe"); }
     public void IrAMemory() { SceneManager.LoadScene("MG_Memory"); }
     public void IrASushiFlappy() { SceneManager.LoadScene("MG_SushiFlappy"); }

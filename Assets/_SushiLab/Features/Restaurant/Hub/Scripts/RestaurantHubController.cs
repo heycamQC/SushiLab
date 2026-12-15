@@ -44,7 +44,14 @@ public class RestaurantHubController : MonoBehaviour
 
     private void Start()
     {
-        CloseTablet();
+        if (TabletNavigation.ConsumeReturn())
+        {
+            OpenTablet();
+        }
+        else
+        {
+            CloseTablet();
+        }
 
         if (preDayPanel != null)
             preDayPanel.SetActive(false);
@@ -214,7 +221,7 @@ public class RestaurantHubController : MonoBehaviour
 
     public void OpenArcade()
     {
-        SceneManager.LoadScene("SC_Arcade");
+        TabletNavigation.OpenFromTablet("SC_Arcade");
     }
 
     public void OpenInventory()
@@ -238,6 +245,11 @@ public class RestaurantHubController : MonoBehaviour
     }
     public void OpenDecoration()
     {
-        SceneManager.LoadScene("SC_Decorator");
+        TabletNavigation.OpenFromTablet("SC_Decorator");
+    }
+
+    public void OpenRecipeBook()
+    {
+        TabletNavigation.OpenFromTablet("SC_RecipeBook");
     }
 }
