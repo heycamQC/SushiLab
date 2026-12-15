@@ -14,6 +14,9 @@ public class SushiPiece : MonoBehaviour
     private bool hasScored = false;
     private bool checking = false;
 
+    // Para identificar la primera pieza
+    private bool isFirstPiece = false;
+
     private float supportHeight;
     private float settledHeight;
 
@@ -31,6 +34,10 @@ public class SushiPiece : MonoBehaviour
         gameController = controller;
         spawner = towerSpawner;
         supportHeight = currentSupportHeight;
+
+        // La primera pieza es la unica que puede
+        // tocar la plataforma sin perder.
+        isFirstPiece = gameController.score == 0;
     }
 
     public void SetDropped()
@@ -38,13 +45,50 @@ public class SushiPiece : MonoBehaviour
         hasDropped = true;
     }
 
-    void OnCollisionStay2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!hasDropped || hasScored || checking)
+        if (!hasDropped || gameController == null ||
+            gameController.gameOver)
             return;
 
-        if (collision.gameObject.CompareTag("Platform") ||
-            collision.gameObject.CompareTag("Sushi"))
+        // Si toca la plataforma y no es la primera,
+        // termina el juego inmediatamente.
+        if (collision.gameObject.CompareTag("Platform"))
+        {
+            if (!isFirstPiece)
+            {
+                Debug.Log(
+                    "GAME OVER: una pieza toco la plataforma."
+                );
+
+                gameController.GameOver();
+            }
+        }
+    }
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!hasDropped || gameController == null ||
+            gameController.gameOver)
+            return;
+
+        bool touchingPlatform =
+            collision.gameObject.CompareTag("Platform");
+
+        bool touchingSushi =
+            collision.gameObject.CompareTag("Sushi");
+
+        // Seguridad por si el contacto ya existia.
+        if (touchingPlatform && !isFirstPiece)
+        {
+            gameController.GameOver();
+            return;
+        }
+
+        if (hasScored || checking)
+            return;
+
+        if (touchingPlatform || touchingSushi)
         {
             StartCoroutine(CheckStability());
         }
@@ -84,6 +128,7 @@ public class SushiPiece : MonoBehaviour
             gameController.gameOver)
             return;
 
+        // Detectar piezas que salen por los lados.
         if (Mathf.Abs(transform.position.x) > 4f)
         {
             gameController.GameOver();
@@ -92,13 +137,21 @@ public class SushiPiece : MonoBehaviour
 
         if (!hasScored)
         {
+            // Si una pieza cae demasiado
+            // por debajo del soporte.
             if (transform.position.y < supportHeight - 2.2f)
+            {
                 gameController.GameOver();
+            }
         }
         else
         {
+            // Si una pieza que ya sumo puntos
+            // se cae de la torre.
             if (transform.position.y < settledHeight - 2f)
+            {
                 gameController.GameOver();
+            }
         }
     }
 }
