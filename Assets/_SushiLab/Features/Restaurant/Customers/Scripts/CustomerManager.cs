@@ -138,7 +138,6 @@ public class CustomerManager : MonoBehaviour
 
         currentOrderCounts = new int[recipes.Length];
 
-        SetupOrderIcons();
 
         // Registrar resultado al volver de cocina.
         CustomerOrderSession.ProcessReturn();
@@ -440,8 +439,13 @@ public class CustomerManager : MonoBehaviour
 
         for (int i = 0; i < recipes.Length; i++)
         {
-            if (recipes[i] != null)
-                available.Add(i);
+            if (recipes[i] == null)
+                continue;
+
+            if (recipes[i].unlockDay > currentDay)
+                continue;
+
+            available.Add(i);
         }
 
         if (available.Count == 0)
@@ -520,26 +524,51 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
+
     void RefreshOrderUI()
     {
-        for (int i = 0; i < orderSlots.Length; i++)
+        // Ocultar todos los espacios del pedido.
+        foreach (GameObject slot in orderSlots)
         {
-            bool shown =
-                i < currentOrderCounts.Length &&
-                currentOrderCounts[i] > 0;
+            if (slot != null)
+                slot.SetActive(false);
+        }
 
-            if (orderSlots[i] != null)
-                orderSlots[i].SetActive(shown);
+        int slotIndex = 0;
 
-            if (shown &&
-                i < orderQtyTexts.Length &&
-                orderQtyTexts[i] != null)
+        // Mostrar únicamente las recetas solicitadas.
+        for (int i = 0; i < recipes.Length; i++)
+        {
+            if (recipes[i] == null ||
+                currentOrderCounts[i] <= 0)
+                continue;
+
+            if (slotIndex >= orderSlots.Length)
+                break;
+
+            if (orderSlots[slotIndex] != null)
+                orderSlots[slotIndex].SetActive(true);
+
+            if (slotIndex < orderImages.Length &&
+                orderImages[slotIndex] != null)
             {
-                orderQtyTexts[i].text =
+                orderImages[slotIndex].sprite =
+                    recipes[i].displaySprite;
+
+                orderImages[slotIndex].preserveAspect = true;
+            }
+
+            if (slotIndex < orderQtyTexts.Length &&
+                orderQtyTexts[slotIndex] != null)
+            {
+                orderQtyTexts[slotIndex].text =
                     "x" + currentOrderCounts[i];
             }
+
+            slotIndex++;
         }
     }
+
 
     void PrintOrderToConsole()
     {

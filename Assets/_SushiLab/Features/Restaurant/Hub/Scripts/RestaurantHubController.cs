@@ -44,7 +44,14 @@ public class RestaurantHubController : MonoBehaviour
 
     private void Start()
     {
-        CloseTablet();
+        if (TabletNavigation.ConsumeReturn())
+        {
+            OpenTablet();
+        }
+        else
+        {
+            CloseTablet();
+        }
 
         if (preDayPanel != null)
             preDayPanel.SetActive(false);
@@ -73,6 +80,7 @@ public class RestaurantHubController : MonoBehaviour
         }
     }
 
+
     public void OpenPreDayPanel()
     {
         if (preDayPanel == null || preDayContent == null || rowPrefab == null)
@@ -96,11 +104,15 @@ public class RestaurantHubController : MonoBehaviour
         if (InventoryManager.Instance == null)
         {
             Debug.LogError(
-                "RestaurantHubController: no se encontro InventoryManager. Inicia el juego desde SC_Bootstrap.",
+                "RestaurantHubController: no se encontro InventoryManager.",
                 this
             );
             return;
         }
+
+        int currentDay = DayFlowManager.Instance != null
+            ? DayFlowManager.Instance.CurrentDay
+            : PlayerPrefs.GetInt("Game_CurrentDay", 1);
 
         foreach (Transform child in preDayContent)
             Destroy(child.gameObject);
@@ -112,20 +124,40 @@ public class RestaurantHubController : MonoBehaviour
             if (ingredient == null)
                 continue;
 
-            int stockPercent = InventoryManager.Instance.GetStockPercent(ingredient.id);
+            // Ignorar ingredientes que todavía están bloqueados.
+            if (currentDay < ingredient.unlockDay)
+                continue;
+
+            int stockPercent = InventoryManager.Instance
+                .GetStockPercent(ingredient.id);
+
             if (stockPercent < lowStockThresholdPercent)
             {
-                MissingIngredientRow row = Instantiate(rowPrefab, preDayContent);
+                MissingIngredientRow row = Instantiate(
+                    rowPrefab,
+                    preDayContent
+                );
+
                 row.Setup(ingredient, stockPercent);
                 missingCount++;
             }
         }
 
+        // Si no faltan ingredientes, iniciar directamente.
+        if (missingCount == 0)
+        {
+            preDayPanel.SetActive(false);
+            StartDay();
+            return;
+        }
+
+        // Mostrar el panel únicamente si existe stock bajo.
         if (emptyMessage != null)
-            emptyMessage.SetActive(missingCount == 0);
+            emptyMessage.SetActive(false);
 
         preDayPanel.SetActive(true);
     }
+
 
     private void OnContinueDay()
     {
@@ -214,7 +246,7 @@ public class RestaurantHubController : MonoBehaviour
 
     public void OpenArcade()
     {
-        SceneManager.LoadScene("SC_Arcade");
+        TabletNavigation.OpenFromTablet("SC_Arcade");
     }
 
     public void OpenInventory()
@@ -238,6 +270,11 @@ public class RestaurantHubController : MonoBehaviour
     }
     public void OpenDecoration()
     {
-        SceneManager.LoadScene("SC_Decorator");
+        TabletNavigation.OpenFromTablet("SC_Decorator");
+    }
+
+    public void OpenRecipeBook()
+    {
+        TabletNavigation.OpenFromTablet("SC_RecipeBook");
     }
 }

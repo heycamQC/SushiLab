@@ -134,6 +134,7 @@ public class MainMenuController : MonoBehaviour
     }
     public void IrAlArcade()
     {
+        TabletNavigation.Clear();
         SceneManager.LoadScene("SC_Arcade");
     }
 }

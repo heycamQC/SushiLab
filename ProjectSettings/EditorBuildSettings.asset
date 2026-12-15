@@ -38,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_SushiLab/Features/Management/Decorator/Scenes/SC_Decorator.unity
     guid: 916d5ef8c219f9f42b36aa0caf5c5601
+  - enabled: 1
+    path: Assets/_SushiLab/Features/Management/RecipeBook/Scenes/SC_RecipeBook.unity
+    guid: 6f8593abd8c8cb741a0eec44f4d9ab9b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -2413,8 +2413,8 @@ MonoBehaviour:
   moneyText: {fileID: 1499843338}
   showCardNames: 1
   previewAllRecipes: 0
-  previewDay: 1
-  returnScene: SC_MainMenu
+  previewDay: 0
+  returnScene: SC_Restaurant
 --- !u!1 &1909392284
 GameObject:
   m_ObjectHideFlags: 0

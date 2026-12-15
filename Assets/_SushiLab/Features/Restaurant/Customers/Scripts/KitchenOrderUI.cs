@@ -131,48 +131,58 @@ public class KitchenOrderUI : MonoBehaviour
 
     void ShowOrder()
     {
-        if (!CustomerOrderSession.hasOrder)
+        foreach (GameObject slot in orderSlots)
         {
-            Debug.Log("No hay un pedido activo.");
-
-            foreach (GameObject slot in orderSlots)
-            {
-                if (slot != null)
-                    slot.SetActive(false);
-            }
-
-            return;
+            if (slot != null)
+                slot.SetActive(false);
         }
 
+        if (!CustomerOrderSession.hasOrder)
+            return;
+
+        RecipeData[] recipes = CustomerOrderSession.recipes;
         int[] quantities = CustomerOrderSession.quantities;
 
-        for (int i = 0; i < orderSlots.Length; i++)
+        if (recipes == null || quantities == null)
+            return;
+
+        int slotIndex = 0;
+
+        int totalRecipes = Mathf.Min(
+            recipes.Length,
+            quantities.Length
+        );
+
+        for (int i = 0; i < totalRecipes; i++)
         {
-            bool requested =
-                i < quantities.Length &&
-                quantities[i] > 0;
-
-            if (orderSlots[i] != null)
-                orderSlots[i].SetActive(requested);
-
-            if (!requested)
+            if (recipes[i] == null || quantities[i] <= 0)
                 continue;
 
-            if (i < orderQtyTexts.Length &&
-                orderQtyTexts[i] != null)
+            if (slotIndex >= orderSlots.Length)
+                break;
+
+            if (orderSlots[slotIndex] != null)
+                orderSlots[slotIndex].SetActive(true);
+
+            if (slotIndex < orderImages.Length &&
+                orderImages[slotIndex] != null)
             {
-                orderQtyTexts[i].text =
+                orderImages[slotIndex].sprite =
+                    recipes[i].displaySprite;
+
+                orderImages[slotIndex].preserveAspect = true;
+            }
+
+            if (slotIndex < orderQtyTexts.Length &&
+                orderQtyTexts[slotIndex] != null)
+            {
+                orderQtyTexts[slotIndex].text =
                     "x" + quantities[i];
             }
 
-            if (i < recipeSprites.Length &&
-                recipeSprites[i] != null &&
-                i < orderImages.Length &&
-                orderImages[i] != null)
-            {
-                orderImages[i].sprite = recipeSprites[i];
-                orderImages[i].preserveAspect = true;
-            }
+            slotIndex++;
         }
     }
+
+
 }
