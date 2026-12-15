@@ -9,14 +9,16 @@ public class EconomyManager : MonoBehaviour
     [SerializeField] private int startingBalance = 50;
     public int Balance { get; private set; }
     public event Action<int> OnBalanceChanged;
+    public event Action<int> OnMoneyEarned;
 
     private static IBalanceBackend pendingBackend;
     private static Action pendingReadyCallback;
 
     private readonly HashSet<string> processedTransactions = new HashSet<string>();
     private IBalanceBackend backend;
- public int DailyEarnings { get; private set; }
+    public int DailyEarnings { get; private set; }
     public int DailyExpenses { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -73,13 +75,13 @@ public class EconomyManager : MonoBehaviour
 
         Balance -= amount;
         OnBalanceChanged?.Invoke(Balance);
-    DailyExpenses += amount;
+        DailyExpenses += amount;
 
         // NUEVO: Avisar a PlayFab
         backend?.Spend(amount, (ok, bal) => { if (ok) SetBalanceFromServer(bal); else Resync(); });
         return true;
     }
-      public void ResetDailyStats()
+    public void ResetDailyStats()
     {
         DailyEarnings = 0;
         DailyExpenses = 0;
@@ -90,8 +92,9 @@ public class EconomyManager : MonoBehaviour
         if (amount <= 0 || !RegisterTransaction(transactionId)) return false;
 
         Balance += amount;
+        DailyEarnings += amount;
         OnBalanceChanged?.Invoke(Balance);
-    DailyEarnings += amount;
+        OnMoneyEarned?.Invoke(amount);
 
         // NUEVO: Avisar a PlayFab
         backend?.Add(amount, (ok, bal) => { if (ok) SetBalanceFromServer(bal); else Resync(); });

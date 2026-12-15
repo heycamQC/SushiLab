@@ -11,10 +11,6 @@ public class ShopController : MonoBehaviour
     [Header("Catálogo")]
     [SerializeField] private List<IngredientData> catalogoIngredientes;
 
-    [Header("Progreso (Pruebas)")]
-    [Tooltip("Cambia este número para probar el bloqueo de los candados.")]
-    [SerializeField] private int diaActualDePrueba = 1;
-
     [Header("Cerrar tienda")]
     [SerializeField] private Button botonCerrar;
     [SerializeField] private GameObject panelTienda;
@@ -73,12 +69,16 @@ public class ShopController : MonoBehaviour
 
         itemsGenerados.Clear();
 
+        int diaActual = DayFlowManager.Instance != null
+            ? DayFlowManager.Instance.CurrentDay
+            : PlayerPrefs.GetInt("Game_CurrentDay", 1);
+
         foreach (var ingrediente in catalogoIngredientes)
         {
             if (ingrediente != null)
             {
                 ShopItemUI nuevoItem = Instantiate(prefabShopItem, contenedorItems);
-                nuevoItem.Configurar(ingrediente, diaActualDePrueba);
+                nuevoItem.Configurar(ingrediente, diaActual);
                 itemsGenerados.Add(nuevoItem);
             }
         }
