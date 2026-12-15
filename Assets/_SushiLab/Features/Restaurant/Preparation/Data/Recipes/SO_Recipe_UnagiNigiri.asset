@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ea3377df6a9de4ea1f504a373d1599, type: 3}
+  m_Name: SO_Recipe_UnagiNigiri
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  id: unagi_nigiri
+  displayName: Unagi Nigiri
+  displaySprite: {fileID: 7094099846309314589, guid: c9e102ff761cea44496cf7593a1e7487, type: 3}
+  recipeFamily: 0
+  unlockDay: 10
+  basePrice: 40
+  piecesPerPortion: 1
+  orderedSteps:
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: 00f8fa62b4914f54c800fc4d053cd4d5, type: 2}
+    amount: 1
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: 847b63e3c4a5d6b4581f2d2b52107549, type: 2}
+    amount: 1
+  - stepType: 0
+    ingredient: {fileID: 11400000, guid: dbff64ad8f6cf7b469a4bbc6be010b80, type: 2}
+    amount: 1

@@ -10,33 +10,67 @@ public class TrayPortionView : MonoBehaviour
     [SerializeField] private TMP_Text portionNameText;
     [SerializeField] private TMP_Text quantityText;
 
-    // Muestra una receta y cuantas porciones tenemos.
-    public void Setup(RecipeData recipe, int quantity, bool hasError)
+    [Header("Boton para retirar una porcion")]
+    [SerializeField] private Button removeOneButton;
+
+    private WaitingTray waitingTray;
+    private RecipeData currentRecipe;
+
+    private void Awake()
+    {
+        if (removeOneButton != null)
+            removeOneButton.onClick.AddListener(RemoveOne);
+    }
+
+    private void OnDestroy()
+    {
+        if (removeOneButton != null)
+            removeOneButton.onClick.RemoveListener(RemoveOne);
+    }
+
+    // Conectar esta tarjeta con la bandeja.
+    public void ConfigureRemoval(
+        WaitingTray tray,
+        RecipeData recipe)
+    {
+        waitingTray = tray;
+        currentRecipe = recipe;
+    }
+
+    // Se ejecuta cuando pulsamos el boton -1.
+    private void RemoveOne()
+    {
+        if (waitingTray == null || currentRecipe == null)
+            return;
+
+        waitingTray.TryRemovePortion(currentRecipe);
+    }
+
+    // Actualiza la tarjeta visual.
+    public void Setup(
+        RecipeData recipe,
+        int quantity,
+        bool hasError)
     {
         if (recipe == null)
             return;
 
-        // Imagen final de la receta.
         if (portionImage != null)
         {
             portionImage.sprite = recipe.displaySprite;
             portionImage.preserveAspect = true;
-            portionImage.enabled = recipe.displaySprite != null;
+            portionImage.enabled =
+                recipe.displaySprite != null;
         }
 
-        // Nombre del sushi.
         if (portionNameText != null)
         {
             portionNameText.text = recipe.displayName;
 
-            // Advertir si alguna porcion del grupo tiene errores.
             if (hasError)
-            {
                 portionNameText.text += "\n(Con error)";
-            }
         }
 
-        // Cantidad acumulada de porciones.
         if (quantityText != null)
         {
             quantityText.text = "×" + quantity;

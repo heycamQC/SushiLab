@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 163c568bf99741b49a4d027225019a0e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3102566861689184530
+    second: SPR_Icon_Decoration_0
+  - first:
+      213: 4221535855814036382
+    second: SPR_Icon_Decoration_1
+  - first:
+      213: 4869949015922074825
+    second: SPR_Icon_Decoration_2
+  - first:
+      213: 7861965184199986249
+    second: SPR_Icon_Decoration_3
+  - first:
+      213: -6409893194971307528
+    second: SPR_Icon_Decoration_4
+  - first:
+      213: 6960538013985211859
+    second: SPR_Icon_Decoration_5
+  - first:
+      213: 2696429572199924237
+    second: SPR_Icon_Decoration_6
+  - first:
+      213: 9165213072897712790
+    second: SPR_Icon_Decoration_7
+  - first:
+      213: 8459392788501533784
+    second: SPR_Icon_Decoration_8
+  - first:
+      213: -8923262191925931226
+    second: SPR_Icon_Decoration_9
+  - first:
+      213: 7864687105814797989
+    second: SPR_Icon_Decoration_10
+  - first:
+      213: -5146217194576462028
+    second: SPR_Icon_Decoration_11
+  - first:
+      213: 8078073580283753561
+    second: SPR_Icon_Decoration_12
+  - first:
+      213: -6737617944399309078
+    second: SPR_Icon_Decoration_13
+  - first:
+      213: 2651144960284712193
+    second: SPR_Icon_Decoration_14
+  - first:
+      213: -1959380381547715609
+    second: SPR_Icon_Decoration_15
+  - first:
+      213: -6068119494181950555
+    second: SPR_Icon_Decoration_16
+  - first:
+      213: -8895944508069215656
+    second: SPR_Icon_Decoration_17
+  - first:
+      213: -4932371974408649586
+    second: SPR_Icon_Decoration_18
+  - first:
+      213: -1553665681650641665
+    second: SPR_Icon_Decoration_19
+  - first:
+      213: -8675863811695634204
+    second: SPR_Icon_Decoration_20
+  - first:
+      213: 7816045522881380034
+    second: SPR_Icon_Decoration_21
+  - first:
+      213: 7835456992610838169
+    second: SPR_Icon_Decoration_22
+  - first:
+      213: 8978909920055229408
+    second: SPR_Icon_Decoration_23
+  - first:
+      213: -3390980159503072002
+    second: SPR_Icon_Decoration_24
+  - first:
+      213: 8385210707463875466
+    second: SPR_Icon_Decoration_25
+  - first:
+      213: 6109407564444564338
+    second: SPR_Icon_Decoration_26
+  - first:
+      213: -2940095336073896334
+    second: SPR_Icon_Decoration_27
+  - first:
+      213: 5287299166609434172
+    second: SPR_Icon_Decoration_28
+  - first:
+      213: -6885432270752345127
+    second: SPR_Icon_Decoration_29
+  - first:
+      213: 3030420254978068308
+    second: SPR_Icon_Decoration_30
+  - first:
+      213: 5369414226028094828
+    second: SPR_Icon_Decoration_31
+  - first:
+      213: -6767011685481778008
+    second: SPR_Icon_Decoration_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1205
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211e1e26f188e0b20800000000000000
+      internalID: 3102566861689184530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_1
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 1221
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bce548e78e59a30800000000000000
+      internalID: 4221535855814036382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 1221
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c46c40f3d8859340800000000000000
+      internalID: 4869949015922074825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1210
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c8ab83eaf4b1d60800000000000000
+      internalID: 7861965184199986249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_4
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 1230
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1aa89a91c7b07a0800000000000000
+      internalID: -6409893194971307528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1239
+        height: 1224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d50139f17cc89060800000000000000
+      internalID: 6960538013985211859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_6
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1188
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02c5dcd864ab6520800000000000000
+      internalID: 2696429572199924237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 955
+        width: 92
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692a5dcfab0613f70800000000000000
+      internalID: 9165213072897712790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_8
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 964
+        width: 34
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854922edbecc56570800000000000000
+      internalID: 8459392788501533784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_9
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1058
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623d49c50543a2480800000000000000
+      internalID: -8923262191925931226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_10
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1042
+        width: 49
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae9fabf04bf42d60800000000000000
+      internalID: 7864687105814797989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_11
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1020
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f33443ab6f498b0800000000000000
+      internalID: -5146217194576462028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_12
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 962
+        width: 43
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954f74e2f151b1070800000000000000
+      internalID: 8078073580283753561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_13
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 951
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae618cf4d2c2f72a0800000000000000
+      internalID: -6737617944399309078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_14
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 921
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d56d58b42cac420800000000000000
+      internalID: 2651144960284712193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_15
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 196
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3aaf99ce1eec4e0800000000000000
+      internalID: -1959380381547715609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_16
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 136
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab69a66875b9cba0800000000000000
+      internalID: -6068119494181950555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_17
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 82
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85282f64a914b8480800000000000000
+      internalID: -8895944508069215656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_18
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 83
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84c74572d1bc8bb0800000000000000
+      internalID: -4932371974408649586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_19
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 45
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff49f715b45407ae0800000000000000
+      internalID: -1553665681650641665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_20
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 51
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8173874d3299780800000000000000
+      internalID: -8675863811695634204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_21
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 46
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce70abedfb287c60800000000000000
+      internalID: 7816045522881380034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_22
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 47
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9966b69ee922dbc60800000000000000
+      internalID: 7835456992610838169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_23
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 31
+        width: 43
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb7f1ffffe7b9c70800000000000000
+      internalID: 8978909920055229408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_24
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 49
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef40c68d281d0f0d0800000000000000
+      internalID: -3390980159503072002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_25
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 23
+        width: 88
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8baf2136b04e5470800000000000000
+      internalID: 8385210707463875466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_26
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 48
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b7dc29fc9f8c450800000000000000
+      internalID: 6109407564444564338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_27
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 63
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e588f7edea237d0800000000000000
+      internalID: -2940095336073896334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_28
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 31
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3669f62492406940800000000000000
+      internalID: 5287299166609434172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_29
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 35
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d39bc094d70270a0800000000000000
+      internalID: -6885432270752345127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_30
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 41
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fcd128a273e0a20800000000000000
+      internalID: 3030420254978068308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_31
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 31
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c65655a4acdf38a40800000000000000
+      internalID: 5369414226028094828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Icon_Decoration_32
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 14
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4f0f7a9beb612a0800000000000000
+      internalID: -6767011685481778008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_Icon_Decoration_0: 3102566861689184530
+      SPR_Icon_Decoration_1: 4221535855814036382
+      SPR_Icon_Decoration_10: 7864687105814797989
+      SPR_Icon_Decoration_11: -5146217194576462028
+      SPR_Icon_Decoration_12: 8078073580283753561
+      SPR_Icon_Decoration_13: -6737617944399309078
+      SPR_Icon_Decoration_14: 2651144960284712193
+      SPR_Icon_Decoration_15: -1959380381547715609
+      SPR_Icon_Decoration_16: -6068119494181950555
+      SPR_Icon_Decoration_17: -8895944508069215656
+      SPR_Icon_Decoration_18: -4932371974408649586
+      SPR_Icon_Decoration_19: -1553665681650641665
+      SPR_Icon_Decoration_2: 4869949015922074825
+      SPR_Icon_Decoration_20: -8675863811695634204
+      SPR_Icon_Decoration_21: 7816045522881380034
+      SPR_Icon_Decoration_22: 7835456992610838169
+      SPR_Icon_Decoration_23: 8978909920055229408
+      SPR_Icon_Decoration_24: -3390980159503072002
+      SPR_Icon_Decoration_25: 8385210707463875466
+      SPR_Icon_Decoration_26: 6109407564444564338
+      SPR_Icon_Decoration_27: -2940095336073896334
+      SPR_Icon_Decoration_28: 5287299166609434172
+      SPR_Icon_Decoration_29: -6885432270752345127
+      SPR_Icon_Decoration_3: 7861965184199986249
+      SPR_Icon_Decoration_30: 3030420254978068308
+      SPR_Icon_Decoration_31: 5369414226028094828
+      SPR_Icon_Decoration_32: -6767011685481778008
+      SPR_Icon_Decoration_4: -6409893194971307528
+      SPR_Icon_Decoration_5: 6960538013985211859
+      SPR_Icon_Decoration_6: 2696429572199924237
+      SPR_Icon_Decoration_7: 9165213072897712790
+      SPR_Icon_Decoration_8: 8459392788501533784
+      SPR_Icon_Decoration_9: -8923262191925931226
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

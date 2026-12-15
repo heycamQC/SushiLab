@@ -47,8 +47,18 @@ public class MemoryGameController : MonoBehaviour
     [SerializeField] private GameObject difficultySelectionPanel;
     [SerializeField] private MemoryDifficulty defaultDifficulty = MemoryDifficulty.Easy;
 
-    [Header("Progreso local de prueba (no conectado a Core)")]
-    [SerializeField, Min(1)] private int testRestaurantDay = 3;
+    public int RestaurantDay
+    {
+        get
+        {
+            if (DayFlowManager.Instance != null)
+            {
+                return DayFlowManager.Instance.CurrentDay;
+            }
+
+            return PlayerPrefs.GetInt("Game_CurrentDay", 1);
+        }
+    }
 
     [Header("Indicadores superiores (HUD)")]
     [SerializeField] private TMP_Text timerText;
@@ -143,7 +153,7 @@ public class MemoryGameController : MonoBehaviour
     {
         if (!IsDifficultyUnlocked(difficulty))
         {
-            Debug.Log($"Sushi Memory: dificultad {difficulty} bloqueada en el dia {testRestaurantDay}.");
+            Debug.Log($"Sushi Memory: dificultad {difficulty} bloqueada en el dia {RestaurantDay}.");
             return;
         }
 
@@ -402,46 +412,90 @@ public class MemoryGameController : MonoBehaviour
             resultPanel.SetActive(true);
         }
 
-        // Solo otorgamos recompensa si es victoria
-        if (isVictory)
-        {
-            OtorgarRecompensa();
-        }
+       
+        OtorgarRecompensa(isVictory);
     }
 
-      private void OtorgarRecompensa()
+
+
+    private void OtorgarRecompensa(bool isVictory)
     {
+        // Evitar procesar dos veces la misma partida.
         if (rewardProcessed) return;
-        
-        // 1. ¡Preguntamos si hay recompensas disponibles!
-        if (DailyRewardManager.Instance == null || !DailyRewardManager.Instance.CanPlayForReward())
-        {
-            Debug.Log("Memory: Límite diario de recompensas alcanzado. No se otorga dinero.");
-            if (resultSubtitleText != null)
-                resultSubtitleText.text = "¡Todas las parejas encontradas! (Límite diario alcanzado)";
-            return;
-        }
 
         rewardProcessed = true;
 
-        // 2. Calculamos el dinero
-        int penalty = Mathf.Max(0, (attempts - matchedPairs) * 2);
-        int timeBonus = Mathf.CeilToInt(remainingTime) / 10;
-        int reward = Mathf.Max(0, 20 - penalty + timeBonus);
+        DailyRewardManager dailyRewards = DailyRewardManager.Instance;
 
+        // Comprobar que el sistema de recompensas existe.
+        if (dailyRewards == null)
+        {
+            Debug.LogWarning("Memory: DailyRewardManager no disponible.");
+
+            if (resultSubtitleText != null)
+                resultSubtitleText.text += "\nRecompensas no disponibles.";
+
+            return;
+        }
+
+        // Permitir jugar aunque se alcance el limite diario.
+        if (!dailyRewards.CanPlayForReward())
+        {
+            if (resultSubtitleText != null)
+                resultSubtitleText.text += "\nLimite diario alcanzado. +0 SD";
+
+            return;
+        }
+
+        // Calcular recompensa solamente en caso de victoria.
+        int reward = 0;
+
+        if (isVictory)
+        {
+            int penalty = Mathf.Max(0, (attempts - matchedPairs) * 2);
+            int timeBonus = Mathf.CeilToInt(remainingTime) / 10;
+
+            reward = Mathf.Max(0, 20 - penalty + timeBonus);
+        }
+
+        // Registrar el dinero obtenido.
         if (reward > 0)
         {
-            string txId = "memory_" + System.Guid.NewGuid().ToString();
-            if (EconomyManager.Instance.AddSushiDollars(reward, txId))
+            if (EconomyManager.Instance == null)
             {
-                // 3. ¡Registramos que gastamos una partida!
-                DailyRewardManager.Instance.RegisterMatchPlayed();
-                
-                Debug.Log($"Memory: +{reward} SushiDólares.");
+                Debug.LogWarning("Memory: EconomyManager no disponible.");
+
                 if (resultSubtitleText != null)
-                    resultSubtitleText.text = $"¡Todas las parejas encontradas! +{reward} SD";
+                    resultSubtitleText.text += "\nRecompensa no disponible.";
+
+                return;
+            }
+
+            string txId = "memory_" + System.Guid.NewGuid().ToString();
+
+            if (!EconomyManager.Instance.AddSushiDollars(reward, txId))
+            {
+                Debug.LogWarning("Memory: no se pudo registrar la recompensa.");
+
+                if (resultSubtitleText != null)
+                    resultSubtitleText.text += "\nNo se pudo registrar el premio.";
+
+                return;
             }
         }
+
+        // Registrar la oportunidad utilizada.
+        dailyRewards.RegisterMatchPlayed();
+
+        // Mostrar el resultado al jugador.
+        if (resultSubtitleText != null)
+        {
+            resultSubtitleText.text += $"\n+{reward} SD";
+            resultSubtitleText.text +=
+                $"\nOportunidades restantes: {dailyRewards.GetRemainingRewards()}";
+        }
+
+        Debug.Log($"Memory: recompensa de {reward} SD.");
     }
 
     public void RetryGame()
@@ -476,17 +530,14 @@ public class MemoryGameController : MonoBehaviour
         switch (difficulty)
         {
             case MemoryDifficulty.Normal:
-                return testRestaurantDay >= 10;
-            case MemoryDifficulty.Hard:
-                return testRestaurantDay >= 20;
-            default:
-                return testRestaurantDay >= 3;
-        }
-    }
+                return RestaurantDay >= 10;
 
-    public void SetRestaurantDay(int day)
-    {
-        testRestaurantDay = Mathf.Max(1, day);
+            case MemoryDifficulty.Hard:
+                return RestaurantDay >= 20;
+
+            default:
+                return true;
+        }
     }
 
     public void ReturnToArcade()

@@ -18,16 +18,30 @@ public class FlappyAudio : MonoBehaviour
 
     public void PlayFlap()
     {
-        if (flapClip != null) source.PlayOneShot(flapClip);
+        PlayClip(flapClip);
     }
 
     public void PlayPoint()
     {
-        if (pointClip != null) source.PlayOneShot(pointClip);
+        PlayClip(pointClip);
     }
 
     public void PlayHit()
     {
-        if (hitClip != null) source.PlayOneShot(hitClip);
+        PlayClip(hitClip);
+    }
+
+    private void PlayClip(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(clip);
+            return;
+        }
+
+        source.PlayOneShot(clip);
     }
 }

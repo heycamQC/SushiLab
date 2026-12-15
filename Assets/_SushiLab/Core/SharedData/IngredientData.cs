@@ -21,6 +21,7 @@ public class IngredientData : ScriptableObject
         [Header("Progresión")]
     [Tooltip("Día a partir del cual aparece en la tienda.")]
     public int unlockDay = 1;
+
 }
 
 public enum IngredientCategory

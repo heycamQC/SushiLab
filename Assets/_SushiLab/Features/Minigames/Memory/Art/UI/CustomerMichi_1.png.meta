@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: bdbee4f643f8dd64897215749adedff1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9161114051193966505
+    second: CustomerMichi_1_0
+  - first:
+      213: -811976619653600927
+    second: CustomerMichi_1_1
+  - first:
+      213: -438586284418798012
+    second: CustomerMichi_1_2
+  - first:
+      213: 4752579424429602651
+    second: CustomerMichi_1_3
+  - first:
+      213: -7241215739807959078
+    second: CustomerMichi_1_4
+  - first:
+      213: -294175621609861493
+    second: CustomerMichi_1_5
+  - first:
+      213: -35164690049074604
+    second: CustomerMichi_1_6
+  - first:
+      213: 4760566154037066443
+    second: CustomerMichi_1_7
+  - first:
+      213: -3725294344724069087
+    second: CustomerMichi_1_8
+  - first:
+      213: 2197746042048932716
+    second: CustomerMichi_1_9
+  - first:
+      213: 7438921847266909992
+    second: CustomerMichi_1_10
+  - first:
+      213: 3401939449970532374
+    second: CustomerMichi_1_11
+  - first:
+      213: -6587106317486139938
+    second: CustomerMichi_1_12
+  - first:
+      213: -925181312672040299
+    second: CustomerMichi_1_13
+  - first:
+      213: -5076563612425586302
+    second: CustomerMichi_1_14
+  - first:
+      213: -3485675387261589271
+    second: CustomerMichi_1_15
+  - first:
+      213: 7007166684778703321
+    second: CustomerMichi_1_16
+  - first:
+      213: -6319986431373235993
+    second: CustomerMichi_1_17
+  - first:
+      213: -4056946633213024366
+    second: CustomerMichi_1_18
+  - first:
+      213: 2276445777870574838
+    second: CustomerMichi_1_19
+  - first:
+      213: 8618548937044318574
+    second: CustomerMichi_1_20
+  - first:
+      213: 3066646742800582805
+    second: CustomerMichi_1_21
+  - first:
+      213: -629559186904748241
+    second: CustomerMichi_1_22
+  - first:
+      213: 6927952255029802257
+    second: CustomerMichi_1_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CustomerMichi_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1185
+        height: 1222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7507ebfde4f2dd080800000000000000
+      internalID: -9161114051193966505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_1
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 1173
+        width: 49
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169ef9301974bb4f0800000000000000
+      internalID: -811976619653600927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_2
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 1102
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44eebd91914d9e9f0800000000000000
+      internalID: -438586284418798012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_3
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 1089
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57f4f76ecd84f140800000000000000
+      internalID: 4752579424429602651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_4
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1063
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad777c676a8028b90800000000000000
+      internalID: -7241215739807959078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_5
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 1054
+        width: 48
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e4d5ca4d0eaebf0800000000000000
+      internalID: -294175621609861493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_6
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 1078
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45afcf496e1138ff0800000000000000
+      internalID: -35164690049074604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_7
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 1025
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca702dc1bde01240800000000000000
+      internalID: 4760566154037066443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_8
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 1037
+        width: 18
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12543fae7881d4cc0800000000000000
+      internalID: -3725294344724069087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_9
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 895
+        width: 102
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6be8de8166ff7e10800000000000000
+      internalID: 2197746042048932716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_10
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 833
+        width: 72
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f9c3ac10c5c3760800000000000000
+      internalID: 7438921847266909992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_11
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 787
+        width: 120
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610a1eec7ed163f20800000000000000
+      internalID: 3401939449970532374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_12
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 568
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5d18844b5e594a0800000000000000
+      internalID: -6587106317486139938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_13
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 570
+        width: 52
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a7a597f781923f0800000000000000
+      internalID: -925181312672040299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_14
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 562
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289f2b19a4c6c89b0800000000000000
+      internalID: -5076563612425586302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_15
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 419
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e863f304b460afc0800000000000000
+      internalID: -3485675387261589271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_16
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 356
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9af2869f47e3160800000000000000
+      internalID: 7007166684778703321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_17
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 337
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8a5bc43d5ea48a0800000000000000
+      internalID: -6319986431373235993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_18
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 208
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297ee9e1884d2b7c0800000000000000
+      internalID: -4056946633213024366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_19
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 199
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4d964bf5f879f10800000000000000
+      internalID: 2276445777870574838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_20
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 27
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69d8df589c3b9770800000000000000
+      internalID: 8618548937044318574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_21
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 598cc3cf6faee8a20800000000000000
+      internalID: 3066646742800582805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_22
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 41
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f657b414b5347f0800000000000000
+      internalID: -629559186904748241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomerMichi_1_23
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 21
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115faedbed7052060800000000000000
+      internalID: 6927952255029802257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CustomerMichi_1_0: -9161114051193966505
+      CustomerMichi_1_1: -811976619653600927
+      CustomerMichi_1_10: 7438921847266909992
+      CustomerMichi_1_11: 3401939449970532374
+      CustomerMichi_1_12: -6587106317486139938
+      CustomerMichi_1_13: -925181312672040299
+      CustomerMichi_1_14: -5076563612425586302
+      CustomerMichi_1_15: -3485675387261589271
+      CustomerMichi_1_16: 7007166684778703321
+      CustomerMichi_1_17: -6319986431373235993
+      CustomerMichi_1_18: -4056946633213024366
+      CustomerMichi_1_19: 2276445777870574838
+      CustomerMichi_1_2: -438586284418798012
+      CustomerMichi_1_20: 8618548937044318574
+      CustomerMichi_1_21: 3066646742800582805
+      CustomerMichi_1_22: -629559186904748241
+      CustomerMichi_1_23: 6927952255029802257
+      CustomerMichi_1_3: 4752579424429602651
+      CustomerMichi_1_4: -7241215739807959078
+      CustomerMichi_1_5: -294175621609861493
+      CustomerMichi_1_6: -35164690049074604
+      CustomerMichi_1_7: 4760566154037066443
+      CustomerMichi_1_8: -3725294344724069087
+      CustomerMichi_1_9: 2197746042048932716
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

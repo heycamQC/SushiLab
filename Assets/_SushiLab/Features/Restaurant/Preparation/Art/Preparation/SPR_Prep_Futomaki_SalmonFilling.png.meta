@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: 79b60b0962f162a4780ef58408efb0d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2113970303348360216
+    second: SPR_Prep_Futomaki_SalmonFilling_0
+  - first:
+      213: 306379562575760640
+    second: SPR_Prep_Futomaki_SalmonFilling_1
+  - first:
+      213: -5968328793507608407
+    second: SPR_Prep_Futomaki_SalmonFilling_2
+  - first:
+      213: -779665330223303260
+    second: SPR_Prep_Futomaki_SalmonFilling_3
+  - first:
+      213: -3137249994406020595
+    second: SPR_Prep_Futomaki_SalmonFilling_4
+  - first:
+      213: -8791940563767470755
+    second: SPR_Prep_Futomaki_SalmonFilling_5
+  - first:
+      213: 6794009547809962702
+    second: SPR_Prep_Futomaki_SalmonFilling_6
+  - first:
+      213: 8015767489182928234
+    second: SPR_Prep_Futomaki_SalmonFilling_7
+  - first:
+      213: 346407502875019321
+    second: SPR_Prep_Futomaki_SalmonFilling_8
+  - first:
+      213: -8861608724536384284
+    second: SPR_Prep_Futomaki_SalmonFilling_9
+  - first:
+      213: 8606359530804610648
+    second: SPR_Prep_Futomaki_SalmonFilling_10
+  - first:
+      213: 6165324348451877159
+    second: SPR_Prep_Futomaki_SalmonFilling_11
+  - first:
+      213: 3920947714010392546
+    second: SPR_Prep_Futomaki_SalmonFilling_12
+  - first:
+      213: 3371249539657185280
+    second: SPR_Prep_Futomaki_SalmonFilling_13
+  - first:
+      213: 8062597338196995233
+    second: SPR_Prep_Futomaki_SalmonFilling_14
+  - first:
+      213: 2444127046051255097
+    second: SPR_Prep_Futomaki_SalmonFilling_15
+  - first:
+      213: 7461275968758027089
+    second: SPR_Prep_Futomaki_SalmonFilling_16
+  - first:
+      213: 7978011966964991786
+    second: SPR_Prep_Futomaki_SalmonFilling_17
+  - first:
+      213: 1043801483822851537
+    second: SPR_Prep_Futomaki_SalmonFilling_18
+  - first:
+      213: -7509650527580484653
+    second: SPR_Prep_Futomaki_SalmonFilling_19
+  - first:
+      213: 5159111050652432918
+    second: SPR_Prep_Futomaki_SalmonFilling_20
+  - first:
+      213: -7700427452120210732
+    second: SPR_Prep_Futomaki_SalmonFilling_21
+  - first:
+      213: -5215743083620443046
+    second: SPR_Prep_Futomaki_SalmonFilling_22
+  - first:
+      213: 3160486140964878280
+    second: SPR_Prep_Futomaki_SalmonFilling_23
+  - first:
+      213: 8721564441924412526
+    second: SPR_Prep_Futomaki_SalmonFilling_24
+  - first:
+      213: 4018859267929570782
+    second: SPR_Prep_Futomaki_SalmonFilling_25
+  - first:
+      213: 7990971732945829817
+    second: SPR_Prep_Futomaki_SalmonFilling_26
+  - first:
+      213: -7560384365141141628
+    second: SPR_Prep_Futomaki_SalmonFilling_27
+  - first:
+      213: 3086194719386867696
+    second: SPR_Prep_Futomaki_SalmonFilling_28
+  - first:
+      213: 3846711547737396889
+    second: SPR_Prep_Futomaki_SalmonFilling_29
+  - first:
+      213: -4107608567254763992
+    second: SPR_Prep_Futomaki_SalmonFilling_30
+  - first:
+      213: -395151967657893580
+    second: SPR_Prep_Futomaki_SalmonFilling_31
+  - first:
+      213: -1106793163688290144
+    second: SPR_Prep_Futomaki_SalmonFilling_32
+  - first:
+      213: -7170680845755615123
+    second: SPR_Prep_Futomaki_SalmonFilling_33
+  - first:
+      213: -6279120363956871398
+    second: SPR_Prep_Futomaki_SalmonFilling_34
+  - first:
+      213: -3716846189370056779
+    second: SPR_Prep_Futomaki_SalmonFilling_35
+  - first:
+      213: -1755533339426941395
+    second: SPR_Prep_Futomaki_SalmonFilling_36
+  - first:
+      213: 8439990513923115016
+    second: SPR_Prep_Futomaki_SalmonFilling_37
+  - first:
+      213: 6755819778512751949
+    second: SPR_Prep_Futomaki_SalmonFilling_38
+  - first:
+      213: 556667289038356726
+    second: SPR_Prep_Futomaki_SalmonFilling_39
+  - first:
+      213: 4948370575725396199
+    second: SPR_Prep_Futomaki_SalmonFilling_40
+  - first:
+      213: -6931979904669285742
+    second: SPR_Prep_Futomaki_SalmonFilling_41
+  - first:
+      213: 3497457297374515640
+    second: SPR_Prep_Futomaki_SalmonFilling_42
+  - first:
+      213: 2879054137113690086
+    second: SPR_Prep_Futomaki_SalmonFilling_43
+  - first:
+      213: 1548867243444024931
+    second: SPR_Prep_Futomaki_SalmonFilling_44
+  - first:
+      213: 2971325825909754895
+    second: SPR_Prep_Futomaki_SalmonFilling_45
+  - first:
+      213: -2272478052481147403
+    second: SPR_Prep_Futomaki_SalmonFilling_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_Prep_Futomaki_SalmonFilling_0
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 262
+        width: 1588
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814cdc46ac4565d10800000000000000
+      internalID: 2113970303348360216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f3fa981bd62bed1428246911237166d2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1774.0,"y":887.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      SPR_Prep_Futomaki_SalmonFilling_0: 2113970303348360216
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

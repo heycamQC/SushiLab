@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22290db9ca7478a4e8fb6ec74279be87, type: 3}
+  m_Name: SO_RecipeGuideCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SushiLab.RecipeGuide.RecipeGuideCatalog
+  recipes:
+  - {fileID: 11400000, guid: 2157305ba66fff340977d0017ac2d25b, type: 2}
+  - {fileID: 11400000, guid: 1e64d2bf1c5802d41bc3c0fabbd66a97, type: 2}
+  - {fileID: 11400000, guid: 5f6a2a8c1555536449215a0c3a9a5d0b, type: 2}
+  - {fileID: 11400000, guid: b7bf301e20de9ac48884427ac4661602, type: 2}
+  - {fileID: 11400000, guid: 9caa82a23915ee644b390e7732c4ef00, type: 2}
+  - {fileID: 11400000, guid: 57069ef85fe6983468904c242f28e4b0, type: 2}
+  - {fileID: 11400000, guid: 93cfb855c623c80428676e6c778d2818, type: 2}
+  - {fileID: 11400000, guid: 0a73e11f4ae386d46872a67488999d70, type: 2}
+  ingredientVisuals:
+  - ingredient: {fileID: 11400000, guid: 847b63e3c4a5d6b4581f2d2b52107549, type: 2}
+    icon: {fileID: 1967116785945606869, guid: 0bde5d687be80b14881c70298a622e74, type: 3}
+  - ingredient: {fileID: 11400000, guid: dbff64ad8f6cf7b469a4bbc6be010b80, type: 2}
+    icon: {fileID: 4008519178293445343, guid: ebd310c130b639e41a92875030d2348f, type: 3}
+  riceCenter: {fileID: -1917410574661209227, guid: a1c57b93c990e1541ac4f9611c88d6ef, type: 3}
+  riceLeft: {fileID: -2839890386270179410, guid: cfb55ac597de8754e80d083fd51ead82, type: 3}
+  rollIcon: {fileID: 4842628251892966608, guid: f991d9b03c6f6b040a6c64b2d26604d7, type: 3}
+  cutIcon: {fileID: -6898014260135023545, guid: 84edac5638f10b04681f47bd767e6d93, type: 3}
+  coneIcon: {fileID: 7967330884522333444, guid: fcd58dfa8611fe44fab3ea9ec2b5ef5a, type: 3}
+  plateIcon: {fileID: 0}
+  recipeVisualOverrides:
+  - recipe: {fileID: 11400000, guid: 2157305ba66fff340977d0017ac2d25b, type: 2}
+    steps:
+    - icon: {fileID: -5074142184194721409, guid: 9dcf86031928acd468f91a1329b3ac95, type: 3}
+      label: Arroz
+    - icon: {fileID: 4137022602812159189, guid: b7dbfdd7fbe1c5b43951ac238de837d1, type: 3}
+      label: "At\xFAn rojo"
+  - recipe: {fileID: 11400000, guid: 1e64d2bf1c5802d41bc3c0fabbd66a97, type: 2}
+    steps:
+    - icon: {fileID: -5074142184194721409, guid: 9dcf86031928acd468f91a1329b3ac95, type: 3}
+      label: Arroz
+    - icon: {fileID: 7516213340253683379, guid: 503d0f25b1d50e845b963f232e876f2e, type: 3}
+      label: "Salm\xF3n"
+  - recipe: {fileID: 11400000, guid: 5f6a2a8c1555536449215a0c3a9a5d0b, type: 2}
+    steps:
+    - icon: {fileID: -6954828411497856681, guid: 80f4cb81f5a693640b46fd523f4dd392, type: 3}
+      label: Nori
+    - icon: {fileID: -1917410574661209227, guid: a1c57b93c990e1541ac4f9611c88d6ef, type: 3}
+      label: Arroz al centro
+    - icon: {fileID: -9187554061510005140, guid: 744a444193191394fa0ee453178ff531, type: 3}
+      label: Pepino
+    - icon: {fileID: 4842628251892966608, guid: f991d9b03c6f6b040a6c64b2d26604d7, type: 3}
+      label: Enrollar
+    - icon: {fileID: -6898014260135023545, guid: 84edac5638f10b04681f47bd767e6d93, type: 3}
+      label: Cortar
+  - recipe: {fileID: 11400000, guid: b7bf301e20de9ac48884427ac4661602, type: 2}
+    steps:
+    - icon: {fileID: -6954828411497856681, guid: 80f4cb81f5a693640b46fd523f4dd392, type: 3}
+      label: Nori
+    - icon: {fileID: -1917410574661209227, guid: a1c57b93c990e1541ac4f9611c88d6ef, type: 3}
+      label: Arroz al centro
+    - icon: {fileID: 7042522024208650504, guid: 18bd74ee0c11f5d4080878ed5ca1b991, type: 3}
+      label: Surimi
+    - icon: {fileID: -7509179189931320964, guid: 2b40489e9c75018419c005ef2b2627c9, type: 3}
+      label: Palta
+    - icon: {fileID: -1059042828273286972, guid: ee9e7afba5b3a1c4ebef2e8edf08a671, type: 3}
+      label: Enrollar
+    - icon: {fileID: 7579950649648754573, guid: 240c72bf2f19d0c48945c3e0b84800e0, type: 3}
+      label: Cortar
+  - recipe: {fileID: 11400000, guid: 9caa82a23915ee644b390e7732c4ef00, type: 2}
+    steps:
+    - icon: {fileID: -5074142184194721409, guid: 9dcf86031928acd468f91a1329b3ac95, type: 3}
+      label: Arroz
+    - icon: {fileID: 1967116785945606869, guid: 0bde5d687be80b14881c70298a622e74, type: 3}
+      label: Anguila
+    - icon: {fileID: 4008519178293445343, guid: ebd310c130b639e41a92875030d2348f, type: 3}
+      label: Salsa Unagi
+  - recipe: {fileID: 11400000, guid: 57069ef85fe6983468904c242f28e4b0, type: 2}
+    steps:
+    - icon: {fileID: -6954828411497856681, guid: 80f4cb81f5a693640b46fd523f4dd392, type: 3}
+      label: Nori
+    - icon: {fileID: -2839890386270179410, guid: cfb55ac597de8754e80d083fd51ead82, type: 3}
+      label: Arroz a la izquierda
+    - icon: {fileID: 4149009030698243026, guid: 0a003cf1c32500c40bf845e8cf68421f, type: 3}
+      label: "Salm\xF3n"
+    - icon: {fileID: 5177785333540720457, guid: 61ebbd870a91cef4cb41445b9a2fcf2e, type: 3}
+      label: Palta
+    - icon: {fileID: 7967330884522333444, guid: fcd58dfa8611fe44fab3ea9ec2b5ef5a, type: 3}
+      label: Formar cono
+  - recipe: {fileID: 11400000, guid: 93cfb855c623c80428676e6c778d2818, type: 2}
+    steps:
+    - icon: {fileID: -6954828411497856681, guid: 80f4cb81f5a693640b46fd523f4dd392, type: 3}
+      label: Nori
+    - icon: {fileID: -1917410574661209227, guid: a1c57b93c990e1541ac4f9611c88d6ef, type: 3}
+      label: Arroz al centro
+    - icon: {fileID: 2113970303348360216, guid: 79b60b0962f162a4780ef58408efb0d0, type: 3}
+      label: "Salm\xF3n"
+    - icon: {fileID: -2108424735143396393, guid: 6affcf86bdeed924999ae72502a0bfbb, type: 3}
+      label: "At\xFAn"
+    - icon: {fileID: 7149929720054367922, guid: 82cfb87ef7344ba43a60417b996c5fe1, type: 3}
+      label: Tamago
+    - icon: {fileID: -7509179189931320964, guid: 2b40489e9c75018419c005ef2b2627c9, type: 3}
+      label: Palta
+    - icon: {fileID: 5432078085716388960, guid: 451ab6d13c4088e4fb3835b163a71c9b, type: 3}
+      label: Enrollar
+    - icon: {fileID: 567419533, guid: b97c9752795a7b9408a1fe365d611c05, type: 3}
+      label: Cortar
+  - recipe: {fileID: 11400000, guid: 0a73e11f4ae386d46872a67488999d70, type: 2}
+    steps:
+    - icon: {fileID: -5074142184194721409, guid: 9dcf86031928acd468f91a1329b3ac95, type: 3}
+      label: Arroz
+    - icon: {fileID: -4131095752305968988, guid: f66da6a952639f14584a961b29798a9c, type: 3}
+      label: Envolver con nori
+    - icon: {fileID: -2579365668741413719, guid: e459af1940543a145859caae55e4ed5b, type: 3}
+      label: Huevas
