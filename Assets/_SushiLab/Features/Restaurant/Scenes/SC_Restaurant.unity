@@ -2893,7 +2893,7 @@ RectTransform:
   m_AnchorMin: {x: 0.019000001, y: 0.966}
   m_AnchorMax: {x: 1, y: 0.966}
   m_AnchoredPosition: {x: -9.337414, y: 3}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -482.10678, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &701304907
 MonoBehaviour:
@@ -3682,7 +3682,6 @@ RectTransform:
   - {fileID: 847993138}
   - {fileID: 32950361}
   - {fileID: 1087967519}
-  - {fileID: 1091412651}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4263,6 +4262,7 @@ RectTransform:
   - {fileID: 157235}
   - {fileID: 39802630}
   - {fileID: 480633383}
+  - {fileID: 1091412651}
   m_Father: {fileID: 866715218}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4336,15 +4336,15 @@ RectTransform:
   m_GameObject: {fileID: 1091412650}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.3999999, y: 2.3999999, z: 2.3999999}
+  m_LocalScale: {x: 2.399976, y: 2.399976, z: 2.399976}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 907058568}
-  m_Father: {fileID: 866715218}
+  m_Father: {fileID: 1087967519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -24, y: 27}
+  m_AnchoredPosition: {x: -23.999756, y: 26.999756}
   m_SizeDelta: {x: 468.51, y: 186.1897}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1091412652
@@ -7272,15 +7272,15 @@ MonoBehaviour:
   backButton: {fileID: 480633384}
   allIngredients:
   - {fileID: 11400000, guid: b4a22ca931f7c2b46a80ac8def5cd3e6, type: 2}
-  - {fileID: 11400000, guid: e1f65f754a1d9c44184f4bbe1bb78a6b, type: 2}
   - {fileID: 11400000, guid: 86009eef5b071984caf2213e56f4ed0a, type: 2}
-  - {fileID: 11400000, guid: 5b6bbea102a2b034eb7ba6efe1f6ad8b, type: 2}
+  - {fileID: 11400000, guid: e1f65f754a1d9c44184f4bbe1bb78a6b, type: 2}
   - {fileID: 11400000, guid: 00f8fa62b4914f54c800fc4d053cd4d5, type: 2}
   - {fileID: 11400000, guid: 87d601a776a8c7649a31e4f1ee857c02, type: 2}
   - {fileID: 11400000, guid: c141953dd3f389949ab891d718aac05d, type: 2}
   - {fileID: 11400000, guid: a5c17509ac728e2409e865e908c3ae63, type: 2}
   - {fileID: 11400000, guid: 858a9d636c125b24b8b76854262db761, type: 2}
   - {fileID: 11400000, guid: 847b63e3c4a5d6b4581f2d2b52107549, type: 2}
+  - {fileID: 11400000, guid: dbff64ad8f6cf7b469a4bbc6be010b80, type: 2}
   - {fileID: 11400000, guid: dbff64ad8f6cf7b469a4bbc6be010b80, type: 2}
   lowStockThresholdPercent: 20
 --- !u!4 &1787176405
