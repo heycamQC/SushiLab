@@ -12,9 +12,27 @@ public static class CustomerOrderSession
     public static float patienceRemaining;
     public static float maxPatience;
     public static float preparationStartTime;
+    public static float patienceSpeed = 1f;
 
     public static bool hasOrder = false;
     public static bool orderDelivered = false;
+    public static bool orderLost = false;
+
+    // NUEVO: identificar pedido VIP
+    public static bool isVipOrder = false;
+
+    // Estadisticas del dia
+    public static int customersServed = 0;
+    public static int customersLost = 0;
+
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetForPlay()
+    {
+        customersServed = 0;
+        customersLost = 0;
+        ClearOrder();
+    }
 
     public static void SaveOrder(
         RecipeData[] orderRecipes,
@@ -22,7 +40,9 @@ public static class CustomerOrderSession
         string name,
         Sprite sprite,
         float patience,
-        float patienceMaximum)
+        float patienceMaximum,
+        float speed = 1f,
+        bool vip = false)
     {
         recipes = (RecipeData[])orderRecipes.Clone();
         quantities = (int[])orderQuantities.Clone();
@@ -32,11 +52,16 @@ public static class CustomerOrderSession
 
         patienceRemaining = patience;
         maxPatience = Mathf.Max(1f, patienceMaximum);
+        patienceSpeed = Mathf.Max(1f, speed);
 
         preparationStartTime = Time.time;
 
         hasOrder = true;
         orderDelivered = false;
+        orderLost = false;
+
+        // Guardar si es un pedido VIP
+        isVipOrder = vip;
     }
 
     public static float GetRemainingPatience()
@@ -46,13 +71,69 @@ public static class CustomerOrderSession
 
         float elapsedTime = Time.time - preparationStartTime;
 
-        return Mathf.Max(0f, patienceRemaining - elapsedTime);
+        return Mathf.Max(
+            0f,
+            patienceRemaining - elapsedTime * patienceSpeed
+        );
+    }
+
+    public static void RegisterCounterLoss()
+    {
+        customersLost++;
+
+        Debug.Log(
+            "Cliente perdido. Total del dia: " +
+            customersLost
+        );
+    }
+
+    public static void MarkLost()
+    {
+        if (!hasOrder || orderDelivered || orderLost)
+            return;
+
+        orderLost = true;
+    }
+
+    public static void ProcessReturn()
+    {
+        if (!hasOrder)
+            return;
+
+        if (orderDelivered)
+        {
+            customersServed++;
+
+            Debug.Log(
+                "Cliente atendido. Total del dia: " +
+                customersServed
+            );
+        }
+        else if (orderLost)
+        {
+            customersLost++;
+
+            Debug.Log(
+                "Cliente perdido en cocina. Total del dia: " +
+                customersLost
+            );
+        }
+
+        ClearOrder();
+    }
+
+    public static void ResetDailyCounters()
+    {
+        customersServed = 0;
+        customersLost = 0;
     }
 
     public static void ClearOrder()
     {
         hasOrder = false;
         orderDelivered = false;
+        orderLost = false;
+        isVipOrder = false;
 
         recipes = null;
         quantities = null;
@@ -63,5 +144,6 @@ public static class CustomerOrderSession
         patienceRemaining = 0f;
         maxPatience = 0f;
         preparationStartTime = 0f;
+        patienceSpeed = 1f;
     }
 }

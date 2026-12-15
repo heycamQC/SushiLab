@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class RestaurantHubController : MonoBehaviour
 {
@@ -11,19 +13,41 @@ public class RestaurantHubController : MonoBehaviour
     [Header("Aplicaciones de la tablet")]
     [SerializeField] private GameObject panelApplications;
     [SerializeField] private GameObject panelInventory;
+    [SerializeField] private GameObject panelShop;
 
     [Header("Textos del restaurante")]
     [SerializeField] private TMP_Text currentDayText;
     [SerializeField] private TMP_Text tabletDayText;
     [SerializeField] private TMP_Text balanceText;
     [SerializeField] private TMP_Text startDayText;
+    [Header("Panel de ingredientes faltantes")]
+    [SerializeField] private GameObject preDayPanel;
+    [SerializeField] private Transform preDayContent;
+    [SerializeField] private MissingIngredientRow rowPrefab;
+    [SerializeField] private GameObject emptyMessage;
+    [SerializeField] private Button continueButton;
+    [SerializeField] private Button backButton;
+    [SerializeField] private List<IngredientData> allIngredients;
+    [SerializeField, Range(0, 100)] private int lowStockThresholdPercent = 20;
 
     private EconomyManager economyManager;
     private DayFlowManager dayFlowManager;
 
+    private void Awake()
+    {
+        if (continueButton != null)
+            continueButton.onClick.AddListener(OnContinueDay);
+
+        if (backButton != null)
+            backButton.onClick.AddListener(ClosePreDayPanel);
+    }
+
     private void Start()
     {
         CloseTablet();
+
+        if (preDayPanel != null)
+            preDayPanel.SetActive(false);
 
         economyManager = EconomyManager.Instance;
         dayFlowManager = DayFlowManager.Instance;
@@ -49,6 +73,74 @@ public class RestaurantHubController : MonoBehaviour
         }
     }
 
+    public void OpenPreDayPanel()
+    {
+        if (preDayPanel == null || preDayContent == null || rowPrefab == null)
+        {
+            Debug.LogError(
+                "RestaurantHubController: asigna el panel, el Content y el prefab de ingredientes faltantes.",
+                this
+            );
+            return;
+        }
+
+        if (allIngredients == null)
+        {
+            Debug.LogError(
+                "RestaurantHubController: falta asignar la lista de ingredientes.",
+                this
+            );
+            return;
+        }
+
+        if (InventoryManager.Instance == null)
+        {
+            Debug.LogError(
+                "RestaurantHubController: no se encontro InventoryManager. Inicia el juego desde SC_Bootstrap.",
+                this
+            );
+            return;
+        }
+
+        foreach (Transform child in preDayContent)
+            Destroy(child.gameObject);
+
+        int missingCount = 0;
+
+        foreach (IngredientData ingredient in allIngredients)
+        {
+            if (ingredient == null)
+                continue;
+
+            int stockPercent = InventoryManager.Instance.GetStockPercent(ingredient.id);
+            if (stockPercent < lowStockThresholdPercent)
+            {
+                MissingIngredientRow row = Instantiate(rowPrefab, preDayContent);
+                row.Setup(ingredient, stockPercent);
+                missingCount++;
+            }
+        }
+
+        if (emptyMessage != null)
+            emptyMessage.SetActive(missingCount == 0);
+
+        preDayPanel.SetActive(true);
+    }
+
+    private void OnContinueDay()
+    {
+        if (preDayPanel != null)
+            preDayPanel.SetActive(false);
+
+        StartDay();
+    }
+
+    private void ClosePreDayPanel()
+    {
+        if (preDayPanel != null)
+            preDayPanel.SetActive(false);
+    }
+
     private void OnDestroy()
     {
         if (economyManager != null)
@@ -56,6 +148,12 @@ public class RestaurantHubController : MonoBehaviour
 
         if (dayFlowManager != null)
             dayFlowManager.OnDayChanged -= RefreshDay;
+
+        if (continueButton != null)
+            continueButton.onClick.RemoveListener(OnContinueDay);
+
+        if (backButton != null)
+            backButton.onClick.RemoveListener(ClosePreDayPanel);
     }
 
     private void RefreshDay(int day)
@@ -87,6 +185,7 @@ public class RestaurantHubController : MonoBehaviour
         panelTablet.SetActive(false);
         OpenApplications();
     }
+
     public void StartDay()
     {
         if (dayFlowManager == null || economyManager == null)
@@ -121,12 +220,20 @@ public class RestaurantHubController : MonoBehaviour
     public void OpenInventory()
     {
         panelApplications.SetActive(false);
+        panelShop.SetActive(false);
         panelInventory.SetActive(true);
+    }
+    public void OpenShop()
+    {
+        panelApplications.SetActive(false);
+        panelInventory.SetActive(false);
+        panelShop.SetActive(true);
     }
 
     public void OpenApplications()
     {
         panelInventory.SetActive(false);
+        panelShop.SetActive(false);
         panelApplications.SetActive(true);
     }
     public void OpenDecoration()
